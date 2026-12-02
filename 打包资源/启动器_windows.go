@@ -38,6 +38,7 @@ func main() {
     os.Setenv("PATH", filepath.Dir(python) + string(os.PathListSeparator) + driver + string(os.PathListSeparator) + os.Getenv("PATH"))
     arguments := append([]string{filepath.Join(root, "程序", "网页控制台.py")}, os.Args[1:]...)
     if len(os.Args) == 2 && os.Args[1] == "--self-test" {
+        os.Setenv("DEBUG", "pw:browser")
         arguments = []string{"-c", `
 from pathlib import Path
 import sys, tempfile
