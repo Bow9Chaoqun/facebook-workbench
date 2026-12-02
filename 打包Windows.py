@@ -64,6 +64,18 @@ def extract(archive, target, prefix=''):
                     shutil.copyfileobj(source, output, 1024 * 1024)
 
 
+def complete_browser_assembly(folder):
+    # The pinned upstream ZIP omits Chromium's version assembly (Windows error 14001).
+    # Layout follows chrome/app/version_assembly/version_assembly_manifest.template.
+    version = BROWSER_FILE.split('-')[1]
+    manifest = Path(folder) / (version + '.manifest')
+    if not manifest.exists():
+        manifest.write_text(
+            '<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">'
+            f'<assemblyIdentity name="{version}" version="{version}" type="win32"/>'
+            '<file name="chrome_elf.dll"/></assembly>', encoding='utf-8')
+
+
 def make_templates(folder):
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill
@@ -128,6 +140,7 @@ def build(cache, output, version=None):
             raise RuntimeError('Browser archive has no unique chrome.exe')
         prefix = matches[0][:-len('chrome.exe')]
         extract(browser_archive, app / 'runtime/apostate', prefix)
+        complete_browser_assembly(app / 'runtime/apostate')
         bridge = app / 'runtime/browser-config'
         (bridge / 'lib').mkdir(parents=True)
         shutil.copy2(ROOT / '打包资源/poster-browser.js', bridge / 'lib/poster-browser.js')

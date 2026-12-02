@@ -9,11 +9,26 @@ from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '程序'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 updates = importlib.import_module('版本更新')
 config = importlib.import_module('本地配置')
 
 
 class UpdateTests(unittest.TestCase):
+    def test_browser_version_assembly_is_present(self):
+        builder = importlib.import_module('打包Windows')
+        import xml.etree.ElementTree as ET
+        with tempfile.TemporaryDirectory() as folder:
+            browser = Path(folder)
+            (browser / 'chrome_elf.dll').write_bytes(b'dll')
+            builder.complete_browser_assembly(browser)
+            manifest = ET.parse(browser / '155.0.8059.31.manifest')
+            ns = {'a':'urn:schemas-microsoft-com:asm.v1'}
+            identity = manifest.find('a:assemblyIdentity', ns)
+            self.assertEqual(identity.get('name'), '155.0.8059.31')
+            self.assertEqual(identity.get('version'), '155.0.8059.31')
+            for file in manifest.findall('a:file', ns):
+                self.assertTrue((browser / file.get('name')).is_file())
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name) / 'installed'
