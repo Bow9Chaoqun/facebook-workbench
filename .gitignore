@@ -1,0 +1,25 @@
+# Publish source by allowlist. Account data, cookies, logs and build products stay local.
+*
+!.gitignore
+!README.md
+!release.json
+!打包Windows.py
+!程序/
+程序/*
+!程序/*.py
+!程序/*.mjs
+!程序/*.html
+!程序/*.bat
+!打包资源/
+打包资源/*
+!打包资源/*.go
+!打包资源/poster-browser.js
+!打包资源/THIRD-PARTY-NOTICES.txt
+!tests/
+tests/*
+!tests/*.py
+!.github/
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/windows-release.yml

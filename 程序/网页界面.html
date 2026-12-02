@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Facebook · 注册工作台</title>
+<style>
+/* Suzhe UI · tool register. One quiet surface; hierarchy comes from type and space. */
+:root{
+  --f-text:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --font-sans:var(--f-text);--font-mono:var(--f-mono);
+  --bg-base:#f5f5f7;--bg-surface:#fff;--bg-elevated:#e8e8ed;--bg-input:#fff;--text-primary:#1d1d1f;--text-secondary:#6e6e73;--text-muted:#86868b;
+  --border-subtle:#e8e8ed;--border-focus:#0071e3;--accent:#0071e3;--accent-hover:#0066cc;--accent-soft:#eef5fe;
+  --success:#1d7d38;--success-soft:#eaf6ed;--warn:#b64400;--warn-soft:#fff4e5;--danger:#d70015;--danger-soft:#fff0f1;--info:#0066cc;
+  --rail:200px;--pill:980px;--ease:cubic-bezier(.28,.11,.32,1);--ease-out:cubic-bezier(0,0,.5,1);
+  color-scheme:light;
+}
+body.dark-theme{
+  --bg-base:#151516;--bg-surface:#1c1c1e;--bg-elevated:#272729;--bg-input:#202022;--text-primary:#f5f5f7;--text-secondary:#a1a1a6;--text-muted:#929297;
+  --border-subtle:#303033;--border-focus:#2997ff;--accent:#2997ff;--accent-hover:#51a9ff;--accent-soft:#15293d;
+  --success:#85c99b;--success-soft:#1d3023;--warn:#f0ad71;--warn-soft:#35271b;--danger:#ff8b94;--danger-soft:#351e23;--info:#82baff;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;font-feature-settings:"calt" 0}
+html{background:var(--bg-base);scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+html:has(body.dark-theme){background:#151516;color-scheme:dark}
+body{margin:0;min-height:100dvh;background:var(--bg-base);color:var(--text-primary);font:400 14px/1.6 var(--f-text);letter-spacing:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{text-wrap:balance}h1{font-size:30px;line-height:1.35;font-weight:600}h2,h3{font-size:15px;line-height:1.5;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}button,a,input,select,summary{touch-action:manipulation}button,summary{cursor:pointer}button svg{pointer-events:none}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button:disabled{cursor:wait;opacity:.5}
+[hidden]{display:none!important}:focus-visible{outline:2px solid var(--border-focus);outline-offset:4px}::selection{background:var(--accent-soft)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-70px;z-index:100;padding:12px 18px;background:var(--accent);color:#fff;border-radius:var(--pill)}.skip:focus{top:12px}
+.ui-icon{width:18px;height:18px;flex:none}.mono,code{font-family:var(--f-mono);font-size:.9em}code{overflow-wrap:anywhere}
+/* Navigation carries the destinations; pages carry the work. */
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--rail);padding:0 16px 24px;background:var(--bg-surface);z-index:50;overflow:auto;overscroll-behavior:contain}
+.side-brand{height:108px;display:flex;align-items:center;padding:0 12px}.workspace-brand{display:flex;align-items:center;gap:12px;color:var(--text-primary)}.workspace-brand:hover{text-decoration:none}
+.workspace-brand svg{width:22px;height:29px;flex:none}.workspace-brand strong{font-size:16px;font-weight:600;display:block}.workspace-brand small{font-size:11px;display:block;margin-top:2px;color:var(--text-secondary)}
+.nav-group{font-size:11px;color:var(--text-muted);padding:24px 12px 8px}.nav-group:first-child{padding-top:0}
+.side-link{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin:2px 0;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--text-secondary);text-align:left;font-size:13px}
+.side-link:hover{color:var(--text-primary)}.side-link.active{background:var(--bg-base);color:var(--text-primary);font-weight:600}.side-link:not(.active) svg{opacity:.7}
+.topbar{position:sticky;top:0;z-index:40;height:64px;margin-left:var(--rail);padding:0 40px;background:var(--bg-surface);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.header-location,.topbar-right{display:flex;align-items:center;gap:14px;min-width:0}.header-location{font-size:12px;color:var(--text-secondary)}.breadcrumb-slash{color:var(--text-muted)}
+.icon-button{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--text-secondary);font-size:20px}.icon-button:hover{background:var(--bg-elevated)}
+.header-stat{font-size:11px;color:var(--text-secondary);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.container{min-width:0;max-width:1440px;margin-left:var(--rail);padding:32px 40px 64px}
+.tab-panel{display:none;min-width:0;gap:36px;flex-direction:column}.tab-panel.active{display:flex}
+.page-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}.page-heading p{font-size:13px;color:var(--text-secondary);margin-top:8px}.page-heading-actions,.page-heading-actions>div{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.section-heading,.card-header,.service-group-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:20px}
+.section-heading>span,.card-desc,.field-hint,.service-caption,.service-inline-note,.settings-note{font-size:12px;color:var(--text-secondary);line-height:1.7}.card-title{font-size:15px;font-weight:600}.card-desc{margin-top:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 18px;border:1px solid var(--border-subtle);border-radius:var(--pill);background:transparent;color:var(--text-primary);font-size:12px;font-weight:500;white-space:nowrap;text-decoration:none;transition:background-color .18s var(--ease),transform .14s var(--ease)}
+.btn:hover{background:var(--bg-elevated);text-decoration:none}.btn:active:not(:disabled){transform:scale(.985)}
+.btn-primary,.btn-board{background:var(--accent);border-color:var(--accent);color:#fff}.btn-primary:hover,.btn-board:hover{background:var(--accent-hover)}
+.dark-theme .btn-primary,.dark-theme .btn-board{color:#101115}
+.btn-quiet,.text-button{border:0;background:transparent;padding:8px 0;color:var(--text-secondary);font-size:12px;min-height:40px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.text-button:hover,.btn-quiet:hover{color:var(--text-primary);background:transparent}
+.btn-danger{color:var(--danger)}.btn-danger:hover{background:var(--danger-soft)}.btn-sm{font-size:11px;padding:7px 12px;min-height:34px}
+.quick-actions,.service-actions,.preparation-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.action-menu{position:relative;min-width:0}.action-menu>summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:40px;font-size:12px;color:var(--text-secondary);padding:8px 10px}.action-menu>summary::-webkit-details-marker{display:none}.action-menu>summary::after{content:'⌄';font-size:13px}
+.action-menu[open]>summary{color:var(--text-primary)}.action-menu-content{position:absolute;z-index:20;top:100%;right:0;min-width:180px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.action-menu-content>.btn,.action-menu-content>.text-button{width:100%;border:0;border-radius:6px;text-align:left;justify-content:flex-start;padding:10px 12px;min-height:40px;white-space:normal}.action-menu-content>.btn:hover{background:var(--bg-elevated)}
+.row-menu>summary{min-height:36px;padding-inline:0}.row-menu>.action-menu-content{position:static;box-shadow:none;background:transparent;border:0;border-radius:0;padding:0;min-width:0}.row-menu .btn{padding:5px 0;min-height:32px;font-size:11px}
+/* The dashboard is an open ledger, without statistic cards. */
+.overview-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:64px;align-items:start}
+.queue-board{min-width:0;padding:28px 0 0}.queue-board-top{display:flex;justify-content:space-between;gap:16px}.queue-board h2{font-size:13px;color:var(--text-secondary);font-weight:500}
+.queue-board-main{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;margin:24px 0 30px}.queue-value{font-size:68px;line-height:1;font-weight:500;letter-spacing:-2px;font-variant-numeric:tabular-nums}.queue-unit{font-size:12px;color:var(--text-secondary);margin-left:10px}.queue-board-main>div>p{font-size:12px;color:var(--text-secondary);margin-top:12px}
+.queue-spectrum{display:flex;width:100%;height:3px;background:var(--border-subtle)}.queue-spectrum>span{height:100%;flex:none}#spectrumSuccess{background:var(--accent)}#spectrumFailed{background:var(--text-secondary)}#spectrumOther{background:var(--text-muted)}#spectrumUnused{background:var(--border-subtle)}
+.queue-board-bottom{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:var(--text-secondary);margin-top:12px}.queue-board-bottom b{font-weight:400}
+.metric-ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:32px 0}.metric-ledger>div{display:flex;flex-direction:column}.metric-caption{font-size:12px;color:var(--text-secondary)}.metric-ledger strong{font-size:30px;font-weight:500;margin:8px 0 4px;line-height:1.3;font-variant-numeric:tabular-nums}.metric-context{font-size:11px;color:var(--text-muted)}
+.environment-panel{padding-top:28px;min-width:0}.environment-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;font-size:12px}.environment-row>span:first-child{color:var(--text-secondary);flex:none}.environment-row strong{font-weight:500;text-align:right}.service-state{display:flex;align-items:center;gap:6px;text-align:right;overflow-wrap:anywhere}.status-dot{display:none}.status-dot.warn{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--warn);flex:none}
+/* The f mark is the sole signature in the execution workspace. */
+.execution-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.85fr);gap:72px;align-items:center}
+.execution-stage{display:flex;align-items:center;flex-direction:column;min-width:0;padding:16px 0 4px}.execution-stage h2{font-size:14px;font-weight:500;text-align:center;margin:0 0 4px}.execution-caption{display:flex;justify-content:center;gap:8px;font-size:11px;color:var(--text-secondary);text-align:center;margin-bottom:10px}
+.registration-progress{width:100%;display:flex;align-items:center;flex-direction:column;min-height:290px;contain:layout style paint}
+.registration-progress canvas{display:block;width:220px;height:220px;max-width:100%;aspect-ratio:1}
+.registration-status{display:flex;align-items:center;justify-content:center;gap:12px;min-height:26px;font-size:12px;color:var(--text-secondary);text-align:center}#registrationPercent{color:var(--text-primary);font-variant-numeric:tabular-nums}
+.registration-motion{border:0;background:transparent;font-size:11px;color:var(--text-secondary);padding:4px 10px;min-height:44px}.execution-stage .cta-hero-btn{min-width:158px;min-height:44px}
+.execution-policy{min-width:0}.execution-policy .section-heading{margin-bottom:12px}.policy-item{display:flex;justify-content:space-between;align-items:baseline;gap:22px;padding:14px 0;font-size:12px}.policy-item dt{color:var(--text-secondary)}.policy-item dd{text-align:right}.network-status-bar{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-secondary);margin-top:20px}.network-status-text{font-family:var(--f-text);overflow-wrap:anywhere}
+.batch-preparation{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding-top:28px;border-top:1px solid var(--border-subtle)}.batch-preparation h2{font-size:13px;font-weight:500}.batch-preparation p{font-size:12px;color:var(--text-secondary);margin-top:5px}.preparation-actions{gap:12px}
+/* Inputs remain recognizable; containers do not imitate inputs. */
+.field-group{display:flex;flex-direction:column;gap:8px;min-width:0}.field-label{font-size:12px;font-weight:500}.field-hint{font-size:11px;overflow-wrap:anywhere}
+.cell-input,.cell-select,.textarea-code{width:100%;min-width:0;background:var(--bg-input);border:1px solid transparent;border-radius:8px;padding:11px 12px;color:var(--text-primary);font-size:13px;outline-offset:2px}
+.cell-input:focus,.cell-select:focus,.textarea-code:focus{outline:2px solid var(--border-focus);outline-offset:2px}.cell-input::placeholder,.textarea-code::placeholder{color:var(--text-muted)}
+.textarea-code{display:block;min-height:230px;resize:vertical;font:12px/1.9 var(--f-mono)}input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:15px;height:15px;flex:none}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.import-layout{display:grid;grid-template-columns:minmax(210px,.7fr) minmax(0,1.7fr);gap:56px}.sync-source h2{font-size:15px}.sync-source .card-desc{margin:10px 0 18px}.import-editor{min-width:0}.import-form .card-header{margin-bottom:24px}
+.settings-layout{display:grid;grid-template-columns:minmax(180px,.6fr) minmax(0,1.4fr);gap:64px}.settings-intro p{font-size:12px;color:var(--text-secondary);margin:8px 0 20px;max-width:230px}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;border-bottom:1px solid var(--border-subtle)}.setting-row:first-child{padding-top:0}.setting-row label{font-size:13px;font-weight:500}.setting-row p{font-size:12px;color:var(--text-secondary);margin-top:6px}.setting-control{width:138px;display:flex;align-items:center;gap:8px;flex:none}.setting-control span{font-size:11px;color:var(--text-secondary);white-space:nowrap}.password-control{width:200px}
+.service-page-layout{display:grid;grid-template-columns:minmax(180px,.6fr) minmax(0,1.4fr);gap:64px}.service-form{min-width:0}.connection-summary{padding:8px 0;align-self:start}.connection-summary>p{font-size:12px;color:var(--text-secondary);margin:18px 0 5px}.connection-summary>strong{font-size:24px;font-weight:500}.connection-facts{margin-top:24px;display:flex;flex-direction:column;gap:14px}.connection-facts>div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;max-width:230px}.connection-facts dt{font-size:12px;color:var(--text-secondary)}.connection-facts dd{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}.connection-summary>.service-caption{display:block;max-width:230px;margin-top:22px}
+.service-group{padding:26px 0;border-bottom:1px solid var(--border-subtle)}.service-group:first-child{padding-top:0}.service-group:last-child{border-bottom:0}.service-group-heading p{font-size:12px;color:var(--text-secondary);margin-top:7px}.service-group-heading h2{font-size:14px}.service-inline-note{margin-top:16px}.connection-result{font-size:12px;line-height:1.9;color:var(--text-secondary)}.connection-result .text-button{color:var(--danger)}
+.proxy-pool-input{min-height:190px}.proxy-strategy{display:flex;flex-wrap:wrap;gap:24px;border:0;margin:0;padding:0;min-width:0}.proxy-strategy label{display:grid;grid-template-columns:18px auto;align-items:center;column-gap:8px;font-size:13px;cursor:pointer;min-height:44px}.proxy-strategy label span{grid-column:2;font-size:11px;color:var(--text-secondary)}.proxy-strategy input{margin:0}
+.mail-inventory{display:flex;flex-direction:column;align-items:flex-start;padding:8px 0;min-width:0}.inventory-number{font-size:56px;font-weight:500;line-height:1.3;font-variant-numeric:tabular-nums;margin:12px 0 2px}.mail-service-status{font-size:12px;color:var(--text-secondary)}.inventory-detail{display:flex;flex-direction:column;gap:8px;margin-top:28px}.inventory-detail span{font-size:12px;color:var(--text-secondary)}.inventory-detail strong{font-size:24px;font-weight:500}.service-setting-row{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}.service-setting-row label{font-size:13px;font-weight:500}.service-setting-row p{font-size:12px;color:var(--text-secondary);margin-top:7px}.mail-count-control{width:142px;flex:none;display:flex;align-items:center;gap:10px}.mail-count-control span{white-space:nowrap;font-size:11px;color:var(--text-secondary)}.mail-count-control input{text-align:center}.service-check-row{padding:12px 0}.service-check-row label{display:flex;align-items:center;gap:10px;font-size:12px;min-height:32px}.service-page-footer{margin-top:22px;font-size:11px;color:var(--text-muted)}
+.toggle-switch{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;flex:none;font-size:12px;cursor:pointer}.toggle-switch input{position:absolute;inset-inline-start:0;width:36px;height:100%;opacity:0;z-index:1;cursor:pointer;margin:0}.toggle-track{width:36px;height:21px;border-radius:20px;background:var(--text-muted);position:relative;pointer-events:none}.toggle-track::after{content:'';position:absolute;width:17px;height:17px;left:2px;top:2px;border-radius:50%;background:#fff;transition:transform .18s var(--ease)}.toggle-switch input:checked+.toggle-track{background:var(--accent)}.toggle-switch input:checked+.toggle-track::after{transform:translateX(15px)}.toggle-switch input:focus-visible+.toggle-track{outline:2px solid var(--border-focus);outline-offset:4px}
+.password-visibility{border:0;background:transparent;min-width:44px;min-height:44px;padding:0 4px;color:var(--text-secondary);font-size:11px}#mhAdminPass{padding-right:48px!important}#mhCaptchaImg{max-width:120px}#mailhubLoginBox{background:var(--bg-elevated);border-radius:12px;margin-top:20px}#mhLoginError{color:var(--danger)}
+/* Tables stay tables. Only their own region scrolls horizontally. */
+.data-workspace{min-width:0}.crud-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:22px}.crud-group{display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-width:0}.crud-group .cell-select{width:150px}.crud-group input[type=search]{width:220px}.crud-group label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary);cursor:pointer}.crud-group>span{font-size:11px;color:var(--text-muted)}
+.table-scroll{max-width:100%;min-width:0;overflow:auto;max-height:65dvh;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--text-muted) transparent}
+.data-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}.data-table th{position:sticky;top:0;z-index:2;background:var(--bg-base);text-align:left;font-size:11px;font-weight:500;color:var(--text-secondary);white-space:nowrap}.data-table th,.data-table td{padding:12px 10px;border-bottom:1px solid var(--border-subtle);vertical-align:middle}.data-table td{overflow-wrap:anywhere}.data-table tbody tr:hover,.data-table .row-selected{background:var(--bg-elevated)}
+#accountsDataTable{min-width:1600px;table-layout:fixed}#accountsDataTable th:last-child{width:115px!important}#accountsDataTable .cell-input,#accountsDataTable .cell-select{border:0;background:transparent;padding:6px 2px;border-radius:4px;font-size:12px;min-height:32px}#accountsDataTable .cell-input:focus,#accountsDataTable .cell-select:focus{background:var(--bg-surface)}#accountsDataTable th:last-child,#accountsDataTable td:last-child{position:sticky;right:0;background:var(--bg-base);z-index:1}#accountsDataTable th:last-child{z-index:3}.cred-col{display:none}.show-creds .cred-col{display:table-cell}
+.badge{font-size:11px;color:var(--text-secondary);white-space:nowrap}.badge.success,.badge-ok{color:var(--success)}.badge.warn,.badge-warn{color:var(--warn)}.badge.danger,.badge.error,.badge-fail{color:var(--danger)}.badge.info{color:var(--info)}
+.result-sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}.result-sheet{min-width:0}.result-sheet .card-header{align-items:flex-start;min-height:76px}.result-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.result-actions>.action-menu{flex:none}.result-sheet .textarea-code{background:var(--bg-input);border:0;border-radius:8px;padding:18px;min-height:270px}.result-actions>.btn:not(.btn-primary){border:0;padding:4px 0;background:transparent;color:var(--text-secondary);min-height:40px}.result-actions>.btn-primary{padding:9px 16px}.batch-ledger{min-width:0;margin-top:8px}.batch-ledger .data-table{min-width:760px}
+/* Log lines are information, without a second terminal window frame. */
+.log-workspace{min-width:0}.log-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--border-subtle)}.terminal-label{font-size:12px;color:var(--text-secondary)}#logControls{display:flex;align-items:center;gap:20px}.check-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary)}
+.terminal-box{height:calc(100dvh - 280px);min-height:300px;max-height:900px;overflow:auto;padding:20px 0;font:12px/1.9 var(--f-mono);overscroll-behavior:contain}.log-line{display:grid;grid-template-columns:64px 52px minmax(0,1fr);gap:12px;padding:4px 0;overflow-wrap:anywhere}.log-time{color:var(--text-muted)}.log-tag{font-size:10px;color:var(--text-muted)}.log-text{color:var(--text-secondary)}.log-text.error,.log-tag.error{color:var(--danger)}.log-text.warn,.log-tag.warn{color:var(--warn)}.log-text.success,.log-tag.success{color:var(--success)}.log-divider{height:1px;background:var(--border-subtle);margin:14px 0}
+.modal{width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:28px;border:0;border-radius:22px;background:var(--bg-surface);color:var(--text-primary);box-shadow:0 30px 100px rgba(0,0,0,.22);overscroll-behavior:contain}.modal::backdrop{background:rgba(0,0,0,.35)}.modal h2{font-size:20px}.modal .cell-input{min-height:44px}.modal .btn-sm{min-height:40px}html:has(dialog[open]){overflow:hidden}
+#toastContainer{position:fixed;left:calc(50% + var(--rail)/2);bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:100;max-width:calc(100% - 40px);pointer-events:none}.toast{background:var(--text-primary);color:var(--bg-base);border-radius:14px;padding:12px 18px;font-size:12px;box-shadow:0 4px 20px rgba(0,0,0,.12);overflow-wrap:anywhere;transition:opacity .2s var(--ease)}
+.sidebar-collapsed .sidebar{display:none}.sidebar-collapsed .container,.sidebar-collapsed .topbar{margin-left:0}.sidebar-collapsed #toastContainer{left:50%}
+@media(min-width:1800px){.container{padding:48px 64px 72px}.topbar{padding-inline:64px}}
+@media(max-width:1068px){:root{--rail:180px}.sidebar{padding-inline:10px}.topbar{padding-inline:28px}.container{padding:28px 28px 48px}.overview-grid,.execution-layout{gap:36px;grid-template-columns:minmax(0,1fr) minmax(210px,.8fr)}.service-page-layout,.settings-layout{gap:32px;grid-template-columns:minmax(160px,.6fr) minmax(0,1.4fr)}.service-actions{gap:10px}.import-layout{grid-template-columns:minmax(0,1fr);gap:30px}.sync-source{display:flex;justify-content:space-between;align-items:center;gap:24px}.sync-source .card-desc{margin-bottom:0}.result-sheets{gap:28px}.password-control{width:170px}.queue-board-main{align-items:flex-start;flex-direction:column}.metric-ledger{gap:16px}.metric-context{font-size:10px}}
+@media(max-width:734px){
+  .sidebar{display:none;inset:64px auto 0 0;width:220px;padding-top:12px;border-right:1px solid var(--border-subtle)}.sidebar .side-brand{display:none}.mobile-nav-open .sidebar{display:block}.sidebar-collapsed.mobile-nav-open .sidebar{display:block}
+  .topbar,.container{margin-left:0}.topbar{height:64px;padding-inline:16px}.container{padding:24px 20px 48px}.header-location{gap:8px}.breadcrumb-slash,#breadcrumbGroup{display:none}.topbar-right{gap:4px}.header-stat{max-width:135px;font-size:10px}.tab-panel{gap:30px}h1{font-size:27px}.page-heading{align-items:flex-start;gap:18px}.page-heading p{font-size:12px}.page-heading-actions{gap:8px}
+  .btn,.btn-sm,.icon-button,.text-button,.action-menu>summary{min-height:44px}.btn{padding-inline:16px}.btn-sm{font-size:12px}.row-menu .btn{min-height:44px}
+  .overview-grid,.execution-layout,.service-page-layout,.settings-layout,.import-layout,.result-sheets,.form-grid{grid-template-columns:minmax(0,1fr);gap:30px}.queue-board{padding-top:8px}.queue-board-main{flex-direction:row;align-items:center;margin-block:22px}.queue-value{font-size:58px}.queue-board-main .btn{font-size:11px;padding-inline:12px}.queue-unit{font-size:11px;margin-left:6px}.metric-ledger{padding-block:26px;gap:16px}.metric-ledger strong{font-size:27px}.metric-caption{font-size:11px}.metric-context{display:none}.environment-panel{padding-top:0}.environment-row{padding-block:10px}
+  .execution-layout{gap:32px}.execution-stage{padding:0}.execution-policy{padding-top:8px}.execution-policy .section-heading{margin-bottom:4px}.policy-item{padding-block:12px}.batch-preparation{align-items:flex-start;padding-top:22px}.preparation-actions{width:100%;gap:10px;justify-content:space-between}.preparation-actions .btn{font-size:12px;white-space:normal;text-align:left}
+  .settings-intro p{max-width:none}.settings-note{display:none}.setting-row{gap:20px}.setting-row p{font-size:11px}.setting-control{width:112px}.password-control{width:150px}.setting-row label{font-size:12px}
+  .sync-source{display:block}.sync-source .quick-actions{margin-top:16px}.sync-source .card-desc{max-width:320px}.service-group-heading{align-items:flex-start}.service-actions{width:100%;justify-content:flex-start}.connection-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}.connection-summary>h2{grid-column:1/-1}.connection-summary>p{margin-top:8px}.connection-summary>strong{grid-row:3;grid-column:1}.connection-facts{grid-column:2;grid-row:2/4;margin:0;gap:8px}.connection-facts>div{gap:16px}.connection-facts dd{font-size:18px}.connection-summary>.service-caption{grid-column:1/-1;max-width:none;margin-top:10px}.service-setting-row{gap:18px}.service-setting-row label{font-size:12px}.mail-count-control{width:128px}
+  .mail-inventory{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}.inventory-number{grid-column:1;grid-row:2/4;font-size:46px;margin:0}.mail-service-status{grid-column:1;grid-row:4;font-size:11px}.inventory-detail{grid-column:2;grid-row:1/4;margin:0;align-self:center}.inventory-detail strong{font-size:28px}.inventory-detail span{font-size:11px}
+  .crud-toolbar{align-items:flex-start}.crud-group{width:100%;gap:10px}.crud-group .cell-select{flex:0 0 130px}.crud-group input[type=search]{flex:1;width:0}.crud-group label{font-size:11px}.crud-group:last-child{justify-content:flex-end}.crud-group:last-child>.btn{margin-right:auto}.cell-input,.cell-select,.textarea-code{font-size:16px}.data-table .cell-input,.data-table .cell-select{font-size:16px!important}.table-scroll{max-height:65dvh}
+  .result-sheet .card-header{min-height:0;margin-bottom:14px}.result-sheet .btn{min-height:44px}.result-sheet .textarea-code{font-size:12px;min-height:220px}.batch-ledger .card-header{align-items:flex-start}.log-line{grid-template-columns:58px 40px minmax(0,1fr);gap:6px;font-size:11px}.terminal-box{height:calc(100dvh - 250px);padding-block:16px}.log-toolbar{gap:8px}#logControls{gap:12px}.modal{padding:22px}.modal input{font-size:16px}.modal h2{font-size:18px}#toastContainer{left:50%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar"><div class="side-brand"><a aria-label="返回工作总览" class="workspace-brand" href="#dashboard" onclick="switchTab('dashboard');return false"><svg aria-hidden="true" fill="none" height="32" viewbox="0 0 28 32" width="28"><path d="M6 26V7a4 4 0 0 1 4-4h12M6 14h14M14 14v15" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path></svg><span><strong>Facebook</strong><small>注册工作台</small></span></a></div><nav aria-label="工作区导航"><p class="nav-group">概览</p><button class="side-link active" data-page="dashboard" onclick="switchTab('dashboard')" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m12 12 4-4M5 16h14"></path></svg><span>工作总览</span></button><p class="nav-group">注册</p><button class="side-link" data-page="import" onclick="switchTab('import')" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"></path></svg><span>导入邮箱</span></button><button class="side-link" data-page="console" onclick="switchTab('console')" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m10 8 6 4-6 4Z"></path></svg><span>自动批量</span></button><button class="side-link" data-page="proxy" onclick="switchTab('proxy')" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="10" rx="3" width="14" x="3" y="5"></rect><rect height="10" rx="3" width="14" x="7" y="9"></rect></svg><span>代理池</span></button><p class="nav-group">数据</p><button class="side-link" data-page="accounts" onclick="switchTab('accounts')" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="15" rx="2" width="18" x="3" y="6"></rect><path d="M7 3h10M3 11h18"></path></svg><span>邮箱列表</span></button><button class="side-link" data-page="results" onclick="switchTab('results')" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m7 12 3 3 7-7"></path></svg><span>注册结果</span></button><button class="side-link" data-page="logs" onclick="switchTab('logs')" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8m-8 4h8"></path></svg><span>运行记录</span></button><p class="nav-group">配置</p><button class="side-link" data-page="mail" onclick="switchTab('mail')" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 6 9 7 9-7"></path></svg><span>邮箱配置</span></button><button class="side-link" data-page="settings" onclick="switchTab('settings')" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3M16 8l3-3"></path></svg><span>注册参数</span></button></nav></aside><a class="skip" href="#mainContent">跳到主要内容</a><header class="topbar">
+<div class="header-location"><button aria-expanded="true" aria-label="收起侧边栏" class="icon-button" id="sidebarToggle" onclick="toggleSidebar()" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><span id="breadcrumbGroup">概览</span><span class="breadcrumb-slash">/</span><span id="breadcrumbPage">仪表盘</span></div>
+<div class="topbar-right"><button class="text-button" id="appUpdateBtn" type="button" onclick="checkAppUpdate()">检查更新</button><span class="header-stat amber" id="taskStatusText">空闲待命</span><span class="status-dot" hidden="" id="taskDot"></span><button aria-label="切换深浅主题" class="icon-button" onclick="toggleTheme()" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"></path></svg></button></div>
+</header>
+<div hidden=""><span id="versionLabel"></span><span id="workspacePathLabel"></span><span id="headerMailhubDot"></span><span id="headerMailhubText"></span></div>
+<main class="container" id="mainContent">
+<section class="tab-panel active" id="panel-dashboard"><header class="page-heading"><div><h1>工作总览</h1><p>当前队列、执行状态与环境准备。</p></div></header><div class="overview-grid"><div><section aria-labelledby="queueBoardTitle" class="queue-board"><div class="queue-board-top"><h2 id="queueBoardTitle">当前注册队列</h2></div><div class="queue-board-main"><div><span class="queue-value" id="kpiUnused">0</span><span class="queue-unit">个待注册邮箱</span><p id="kpiStatusLabel">正在读取队列</p></div><div class="board-action"><button class="btn btn-board" onclick="switchTab('console')" type="button">开始处理队列</button></div></div><div aria-label="队列已使用比例" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="queue-spectrum" id="queueSpectrum" role="meter"><span id="spectrumSuccess"></span><span id="spectrumFailed"></span><span id="spectrumOther"></span><span id="spectrumUnused"></span></div><div class="queue-board-bottom"><span>已使用 <b id="kpiUsed">0</b> / <b id="kpiTotal">0</b></span><span id="queueUsageLabel">当前队列</span></div></section><section aria-label="队列结果" class="metric-ledger"><div><span class="metric-caption">确认成功</span><strong id="kpiSuccess">0</strong><span class="metric-context">已完成邮箱验证</span></div><div><span class="metric-caption">注册失败</span><strong id="kpiFailed">0</strong><span class="metric-context">查看记录以了解原因</span></div><div><span class="metric-caption">当前批次成功率</span><strong id="kpiRate">0%</strong><span class="metric-context">成功数 / 当前队列</span></div></section></div><section class="environment-panel"><div class="section-heading"><h2>运行环境</h2><span>Apostate</span></div><div class="environment-row"><span>邮箱服务</span><span class="service-state"><span class="status-dot" id="dashboardMailDot"></span><span id="dashboardMailStatus">正在检测</span></span></div><div class="environment-row"><span>网络连接</span><strong id="dashboardProxy">正在读取</strong></div></section></div></section>
+<!-- TAB 1: Unified Console & Live Terminal -->
+<section class="tab-panel" id="panel-console"><header class="page-heading"><div><h1>自动批量</h1><p>检查队列与环境，然后开始本次执行。</p></div></header><div class="execution-layout"><section class="execution-stage"><div class="execution-caption"><span>当前任务</span><span id="consoleTaskTitle">空闲待命</span></div><div class="registration-progress"><canvas aria-hidden="true" height="220" id="registrationCanvas" width="220"></canvas><div aria-label="当前账号注册阶段进度" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" aria-valuetext="等待开始" id="registrationMeter" role="progressbar"><div class="registration-status"><span id="registrationStage">等待开始</span><span id="registrationPercent">0%</span></div></div><button class="registration-motion" hidden="" id="registrationMotion" type="button">暂停动效</button><span aria-live="polite" class="sr" id="registrationAnnouncement" role="status"></span></div><div id="executeMainAction"><button class="btn btn-primary cta-hero-btn" id="heroAutomationBtn" onclick="handleHeroAutomationClick()" type="button">开始执行</button></div></section><section class="execution-policy"><div class="section-heading"><h2>执行策略</h2><span id="policyBadgeSlot"><span class="badge neutral" id="mailhubAdminBadge">检测中…</span></span></div><dl class="policy-summary-grid"><div class="policy-item"><dt>单次新建 / 邮箱库存</dt><dd id="batchSummarySlot"><span class="policy-item-value" id="summaryBatchCount">5 个/批 · 库存 --</span></dd></div><div class="policy-item"><dt>队列耗尽后</dt><dd id="replenishSummarySlot"><span class="policy-item-value" id="summaryReplenishMode">开启 (不停机)</span></dd></div><div class="policy-item"><dt>网络模式</dt><dd id="proxySummarySlot"><span class="policy-item-value" id="summaryProxyMode">检测中…</span></dd></div><div class="policy-item"><dt>收码策略</dt><dd>60 秒 × 3 轮</dd></div></dl><div class="network-status-bar"><span id="networkDotSlot"><span class="status-dot online" id="compactBarDot"></span></span><span id="networkTextSlot"><span class="network-status-text" id="compactBarText">8010 在线 | 出口 IP: 检测中…</span></span></div></section></div><section class="batch-preparation"><div><h2>准备下一批</h2><p>新建邮箱与资料，或继续处理提交前失败项。</p></div><div class="preparation-actions" id="batchPreparationActions"><button class="btn btn-success" id="quickCreateStartBtn" onclick="prepareFromMailhub('create_new', true)" type="button">新建一批并开始</button><details class="action-menu"><summary>其他批次操作</summary><div class="action-menu-content"><button class="btn" onclick="prepareFromMailhub('create_new', false)" title="连接 8010 新建邮箱并生成英文资料写入表格" type="button">仅新建资料</button><button class="btn" onclick="startTask('retry_unsubmitted')" title="仅重试明确发生在提交前的失败记录" type="button">重试失败项</button></div></details></div></section></section>
+<section class="tab-panel" id="panel-logs"><header class="page-heading"><div><h1>运行记录</h1><p>实时输出与任务过程，按发生顺序保留。</p></div><div class="page-heading-actions"></div></header><section class="log-workspace"><div class="log-toolbar"><span class="terminal-label">终端输出</span><div id="logControls"><label class="check-label"><input checked="" id="autoScrollToggle" type="checkbox"/>自动滚动</label><button class="btn btn-sm" onclick="clearLogs()" type="button">清空日志</button></div></div><div id="terminalSlot"><div class="terminal-box" id="terminalOutput">
+<div class="log-line">
+<span class="log-time">--:--:--</span>
+<span class="log-tag info">INFO</span>
+<span class="log-text info">控制台已就绪，等待任务开始。</span>
+</div>
+</div></div></section></section>
+<!-- TAB 2: Full Account CRUD -->
+<section class="tab-panel" id="panel-accounts"><header class="page-heading"><div><h1>邮箱列表</h1><p>检索、核对与维护当前账号队列。</p></div><div class="page-heading-actions"><div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
+
+
+<button class="btn" onclick="openAddAccountModal()">新增账号</button>
+<button class="btn btn-primary" id="saveAccountsBtn" onclick="saveAccountsToExcel()">保存修改</button>
+</div></div></header>
+<div class="data-workspace">
+<!-- CRUD Filter & Batch Action Bar -->
+<div class="crud-toolbar">
+<!-- Left: 查 (Filter & Search) -->
+<div class="crud-group">
+<select class="cell-select" id="accountStatusFilter" onchange="renderAccountTable()">
+<option value="all">全部状态</option>
+<option value="pending">待注册 (未开始)</option>
+<option value="success">已确认成功</option>
+<option value="failed">失败 / 风控 / 中断</option>
+</select>
+<input class="cell-input" id="accountSearchInput" oninput="renderAccountTable()" placeholder="搜索邮箱、姓名或状态" type="search"/>
+<label>
+<input id="toggleCredCols" onchange="toggleCredentialColumns()" type="checkbox"/> 显示邮箱凭据</label>
+<span id="filteredCountHint">共 0 条</span>
+</div>
+<!-- Right: 改 & 删 (Batch Actions) -->
+<div class="crud-group">
+<button class="btn btn-sm" onclick="generateEnglishProfiles('fill_blank')" title="为所有空白行自动补齐英文姓名、20-30岁生日、性别与密码">补齐空白资料</button>
+
+
+
+
+<details class="action-menu"><summary>更多操作</summary><div class="action-menu-content"><button class="btn btn-sm" disabled="" hidden="" id="batchResetBtn" onclick="resetSelectedAccountStatus()" title="将勾选账号的执行状态重置为未开始">重置选中状态</button><button class="btn btn-sm btn-danger" disabled="" hidden="" id="batchDeleteBtn" onclick="removeSelectedAccountRows()">删除选中 (0)</button><button class="btn btn-sm btn-danger" onclick="removeFailedAccountRows()" title="一键移除所有失败、触发验证或中断的账号行并保存">清理失败行</button><button class="btn btn-sm btn-danger" onclick="clearAllAccountRows()" title="清空表格中的所有账号并保存">清空全部</button></div></details></div>
+</div>
+<!-- Account Table -->
+<div aria-label="账号资料表，可横向滚动" class="table-scroll" role="region" tabindex="0">
+<table aria-label="当前账号资料与执行状态" class="data-table" id="accountsDataTable">
+<thead>
+<tr>
+<th scope="col" style="width: 36px; text-align: center">
+<input id="selectAllAccountsCheckbox" onchange="toggleSelectAllAccounts(this.checked)" title="全选当前筛选列表" type="checkbox"/>
+</th>
+<th scope="col" style="width: 72px">编号</th>
+<th scope="col" style="width: 230px">邮箱账号</th>
+<th scope="col" style="width: 115px">姓氏 (Last)</th>
+<th scope="col" style="width: 115px">名字 (First)</th>
+<th scope="col" style="width: 132px">出生日期 (20-30岁)</th>
+<th scope="col" style="width: 82px">性别</th>
+<th scope="col" style="width: 130px">FB 注册密码</th>
+<th class="cred-col" scope="col" style="width: 90px">收码方式</th>
+<th class="cred-col" scope="col" style="width: 130px">邮箱密码 / Token</th>
+<th scope="col" style="width: 115px">当前状态</th>
+<th scope="col" style="width: 165px">使用 IP / 国家</th>
+<th scope="col" style="min-width: 160px">最新进度说明</th>
+<th scope="col" style="width: 165px">单行操作</th>
+</tr>
+</thead>
+<tbody id="accountsTableBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- TAB 3: Results & Batch History -->
+<section class="tab-panel" id="panel-results"><header class="page-heading"><div><h1>注册结果</h1><p>账号结果与批次归档。</p></div></header>
+<div class="result-sheets">
+<div class="result-sheet" data-record="success">
+<div class="card-header">
+<div>
+<div class="card-title">成功记录</div>
+<div class="card-desc">已完成邮箱验证的账号。</div>
+</div>
+<div class="result-actions">
+<button class="btn btn-sm btn-primary" onclick="copyEmailPasswordPairs()">复制邮箱与密码</button>
+
+<a class="btn btn-sm" href="/api/download?file=成功账号.txt">下载记录</a>
+<details class="action-menu"><summary>更多</summary><div class="action-menu-content"><button class="btn btn-sm" onclick="copyTextById('successTxtArea')">复制全文</button></div></details></div>
+</div>
+<textarea class="textarea-code" id="successTxtArea" readonly=""></textarea>
+</div>
+<div class="result-sheet" data-record="failure">
+<div class="card-header">
+<div>
+<div class="card-title">失败记录</div>
+<div class="card-desc">未完成账号及对应原因。</div>
+</div>
+<div class="result-actions">
+<button class="btn btn-sm" onclick="copyTextById('failureTxtArea')">复制全文</button>
+
+<a class="btn btn-sm" href="/api/download?file=失败账号.txt">下载记录</a>
+<details class="action-menu"><summary>更多</summary><div class="action-menu-content"><button class="btn btn-sm btn-danger" onclick="clearFailureRecordsFile()">清空失败记录</button></div></details></div>
+</div>
+<textarea class="textarea-code" id="failureTxtArea" readonly=""></textarea>
+</div>
+</div>
+<div class="batch-ledger">
+<div class="card-header">
+<div>
+<div class="card-title">批次归档</div>
+<div class="card-desc">按批次查看执行数量与成功率。</div>
+</div>
+<a class="btn btn-sm" href="/api/download?file=批次统计.xlsx">下载 批次统计.xlsx</a>
+</div>
+<div aria-label="批次统计表，可横向滚动" class="table-scroll" role="region" tabindex="0">
+<table class="data-table" style="min-width: 720px">
+<thead>
+<tr>
+<th scope="col">批次号</th>
+<th scope="col">邮箱总数</th>
+<th scope="col">已使用</th>
+<th scope="col">已提交</th>
+<th scope="col">注册成功</th>
+<th scope="col">注册失败</th>
+<th scope="col">未使用</th>
+<th scope="col">成功率</th>
+<th scope="col">更新时间</th>
+</tr>
+</thead>
+<tbody id="statsBatchesBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- TAB 4: Settings & TXT Bulk Import -->
+<section class="tab-panel" id="panel-settings"><header class="page-heading"><div><h1>注册参数</h1><p>将输入节奏与默认密码统一应用到后续任务。</p></div><div class="page-heading-actions"><button class="btn btn-primary" onclick="saveSettingsOnly()" type="button">保存参数</button></div></header><section class="settings-layout"><div class="settings-intro"><h2>输入与资料</h2><p>设置逐字输入、字段切换和备用密码。</p><span class="settings-note">保存后用于后续执行</span></div><div class="settings-form"><div class="setting-row"><div><label for="typingMsInput">每字输入间隔</label><p>建议 80–160 毫秒，范围 0–2000。</p></div><div class="setting-control" id="typingSlot"><input class="cell-input mono" id="typingMsInput" max="2000" min="0" type="number" value="120"/><span>毫秒</span></div></div><div class="setting-row"><div><label for="pauseMsInput">字段切换停顿</label><p>完成一个字段后等待，范围 0–10000。</p></div><div class="setting-control" id="pauseSlot"><input class="cell-input mono" id="pauseMsInput" max="10000" min="0" type="number" value="500"/><span>毫秒</span></div></div><div class="setting-row"><div><label for="unifiedPasswordInput">备用统一密码</label><p>留空时，沿用每套资料独立生成的密码。</p></div><div class="setting-control password-control" id="passwordSlot"><input class="cell-input mono" id="unifiedPasswordInput" placeholder="留空使用独立密码" type="text"/></div></div></div></section></section>
+<section class="tab-panel" id="panel-import"><header class="page-heading"><div><h1>导入邮箱</h1><p>同步已有邮箱，或从 TXT 导入账号资料。</p></div><div class="page-heading-actions"></div></header><div class="import-layout"><aside class="import-source" id="importSourceSlot"><div class="sync-source"><div><h2>同步 162i 邮箱</h2><p class="card-desc">导入汇聚台中尚未加入当前队列的邮箱，或配置邮箱服务。</p></div><div class="quick-actions"><button class="btn btn-import" onclick="prepareFromMailhub('import_existing', false)" type="button">同步已有邮箱</button></div></div></aside><section class="import-editor" id="importEditorSlot"><div class="import-form">
+<div class="card-header">
+<div>
+<div class="card-title">粘贴邮箱与人员资料</div>
+<div class="card-desc">每行一条邮箱；人员资料可留空自动补齐。</div>
+</div>
+<button class="btn btn-primary" onclick="saveAndImportTxt(true)">导入当前队列</button>
+</div>
+<div class="form-grid">
+<div class="field-group">
+<label class="field-label" for="emailTxtArea">邮箱资料</label>
+<span class="field-hint">每行：邮箱----邮箱密码----clientId----refreshToken。</span>
+<textarea class="textarea-code" id="emailTxtArea" placeholder="account@example.com----邮箱密码----clientId----refreshToken"></textarea>
+</div>
+<div class="field-group">
+<label class="field-label" for="peopleTxtArea">人员资料（可选）</label>
+<span class="field-hint">留空时自动补齐姓名、生日、性别与注册密码。</span>
+<textarea class="textarea-code" id="peopleTxtArea" placeholder="可留空；使用你已有的人员资料时，每行粘贴一条。"></textarea>
+</div>
+</div>
+</div></section></div></section>
+<section class="tab-panel" id="panel-proxy"><header class="page-heading"><div><h1>代理池</h1><p>多条静态 SOCKS5 代理，统一保存、调度与测活。</p></div><div class="page-heading-actions"><button class="btn btn-primary" form="proxyPoolForm" id="saveProxyPageBtn" type="submit">保存代理池</button></div></header><div class="service-page-layout"><aside class="connection-summary pool-summary"><h2>代理池状态</h2><p>已保存的运行方式</p><strong id="proxyPageMode">本机直连</strong><dl class="connection-facts pool-counts"><div><dt>代理总数</dt><dd id="proxyPoolTotal">0</dd></div><div><dt>可用数</dt><dd id="proxyPoolAvailable">0</dd></div><div><dt>失效数</dt><dd id="proxyPoolDead">0</dd></div></dl><span class="service-caption">可用数包含未检测节点；失效节点不参与调度。</span></aside><form action="/api/proxy/pool/save" class="service-form" id="proxyPoolForm" method="post" onsubmit="event.preventDefault();saveProxyConfig(true)"><section class="service-group"><div class="service-group-heading"><div><h2>连接方式</h2><p>每行一条代理，保存时自动去空行、修剪和去重。</p></div><label class="toggle-switch"><input id="proxyEnabledCheckbox" name="enabled" onchange="markProxyPoolDirty()" type="checkbox"/><span class="toggle-track"></span><span>启用代理</span></label></div><div class="field-group"><label class="field-label" for="proxyRawInput">SOCKS5 代理地址</label><textarea aria-describedby="proxyFormatHint" autocapitalize="none" autocomplete="off" autocorrect="off" class="textarea-code proxy-pool-input" id="proxyRawInput" name="proxy_text" oninput="markProxyPoolDirty()" placeholder="203.0.113.10:1080:user:pass
+203.0.113.11:1080:user:pass" rows="6" spellcheck="false"></textarea><span class="field-hint" id="proxyFormatHint">格式：host:port:user:pass。一行一条，保存后即可批量测活。</span></div></section><section class="service-group"><div class="service-group-heading"><div><h2>调度策略</h2><p>连接失败后标记失效，最多切换重试 3 次。</p></div></div><fieldset class="proxy-strategy"><legend class="sr">选择代理调度策略</legend><label><input checked="" name="proxyStrategy" onchange="markProxyPoolDirty()" type="radio" value="round_robin"/>顺序轮询<span>按列表顺序依次取用</span></label><label><input name="proxyStrategy" onchange="markProxyPoolDirty()" type="radio" value="random"/>随机抽取<span>从候选节点中随机取用</span></label></fieldset></section><section class="service-group connection-check"><div class="service-group-heading"><div><h2>批量检测</h2><p>并发检测已保存的代理，更新池内连通状态。</p></div><button class="btn" id="testProxyPoolBtn" onclick="testProxyConnection()" type="button">批量测活</button></div><div class="connection-result pool-check-result"><div aria-live="polite" id="proxyStatusHint" role="status">尚未检测。</div><button class="text-button" hidden="" id="clearDeadProxiesBtn" onclick="runProxyPoolAction('clear-dead')" type="button">一键清除失效</button></div></section></form></div></section><section class="tab-panel" id="panel-mail"><header class="page-heading"><div><h1>邮箱配置</h1><p>连接邮箱管理后台，设置后续批次的准备方式。</p></div></header><div class="service-page-layout"><aside class="mail-inventory"><span class="service-caption">162i 邮箱库存</span><strong class="inventory-number" id="mailPageInventory">—</strong><span class="mail-service-status" id="mailPageState">正在读取服务状态</span><div class="inventory-detail"><span>尚未导入当前队列</span><strong id="mailPageUnimported">—</strong></div></aside><div class="service-form"><section class="service-group"><div class="service-group-heading"><div><h2>邮箱服务连接</h2><p>登录管理后台后，当前会话会自动保留。</p></div><div class="service-actions" id="mailServiceActions"><a class="text-button" href="http://mail.162i.com:8010/" rel="noopener noreferrer" target="_blank">打开邮箱后台 ↗</a><button class="btn" onclick="toggleMailhubLoginBox()" type="button">连接 / 重新登录</button></div></div><div id="mailLoginSlot"><div id="mailhubLoginBox" style="display: none; padding: 0.85rem">
+<div style="margin-bottom: 0.55rem">
+             登录 mail.162i.com:8010 邮箱管理后台（只需登录一次自动保持会话）
+          </div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.5rem">
+<input aria-label="邮箱后台管理员账号" autocomplete="off" class="cell-input mono" id="mhAdminUser" placeholder="管理员账号" type="text" value="admin"/>
+<div style="position: relative; display: flex; align-items: center">
+<input aria-label="邮箱后台管理员密码" autocomplete="off" class="cell-input mono" id="mhAdminPass" placeholder="管理员密码" style="width: 100%; padding-right: 2.2rem" type="password" value=""/>
+<button aria-label="显示管理员密码" aria-pressed="false" class="password-visibility" onclick="togglePasswordVisibility('mhAdminPass', this)" style="position: absolute; right: 0.4rem; cursor: pointer; padding: 2px" title="查看/隐藏密码" type="button">显示</button>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap">
+<input aria-label="邮箱后台验证码" autocomplete="off" class="cell-input mono" id="mhCaptchaCode" maxlength="6" onkeydown="if(event.key==='Enter') submitMailhubLogin()" placeholder="4位验证码" style="width: 115px" type="text"/>
+<img alt="点击刷新验证码" id="mhCaptchaImg" onclick="loadMailhubCaptcha()" style="height: 30px; cursor: pointer" title="点击刷新验证码"/>
+<button class="btn btn-sm" onclick="loadMailhubCaptcha()" title="刷新验证码" type="button"></button>
+<button class="btn btn-primary btn-sm" id="mhLoginBtn" onclick="submitMailhubLogin()" type="button">连接后台</button>
+</div>
+<div id="mhLoginError" style="display: none; padding: 0.4rem 0.65rem; margin-top: 0.5rem; line-height: 1.4"></div>
+</div></div><div class="field-group" style="margin-top:24px;max-width:360px"><label class="field-label" for="mailboxPasswordInput">新建邮箱默认密码</label><input class="cell-input" id="mailboxPasswordInput" type="password" autocomplete="new-password" placeholder="设置后仅保存在本机" onchange="saveMailboxSettings(this)"/><span class="field-hint" id="mailboxPasswordHint">输入后自动保存，用于新建邮箱及未单独指定密码的邮箱。</span></div></section><section class="service-group"><div class="service-group-heading"><div><h2>批次准备策略</h2><p>下次新建邮箱或启动任务时，使用当前选择。</p></div></div><div class="service-setting-row"><div><label for="mailhubCreateCount">单次新建数量</label><p>每批 1–100 个邮箱。</p></div><div class="mail-count-control" id="mailCountSlot"><span>个 / 批</span><input class="cell-input mono" id="mailhubCreateCount" max="100" min="1" onchange="syncPolicySummaryUI()" style="padding: 0.44rem 0.55rem" type="number" value="5"/></div></div><div class="service-check-row" id="mailReplenishSlot"><label>
+<input checked="" id="mailhubAutoReplenish" onchange="syncPolicySummaryUI()" type="checkbox"/>
+               邮箱用完自动新建并循环注册
+            </label></div><div class="service-check-row" id="mailReplaceSlot"><label>
+<input id="mailhubReplaceExisting" type="checkbox"/>
+              新建时清空旧表格（仅保留新生成账号）
+            </label></div></section><footer class="service-page-footer"><span>批次策略随任务读取，无需单独保存。</span></footer></div></div></section></main>
+<!-- Slide-over Drawer: Service & Dynamic SOCKS5 Proxy Configuration -->
+<!-- Modal Dialog for Adding a New Account (Create / 增) -->
+<dialog aria-labelledby="addAccountDialogTitle" class="modal" closedby="any" id="addAccountDialog">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.9rem">
+<h2 id="addAccountDialogTitle">新增账号资料</h2>
+<button aria-label="关闭新增账号弹窗" class="btn btn-sm" onclick="closeTopLayer(document.getElementById('addAccountDialog'))" type="button">关闭</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 0.75rem">
+<div style="display: grid; grid-template-columns: 110px 1fr; gap: 0.65rem">
+<div class="field-group">
+<label class="field-label" for="newAccId">编号 (可选)</label>
+<input class="cell-input mono" id="newAccId" placeholder="自动编号" type="text"/>
+</div>
+<div class="field-group">
+<label class="field-label" for="newAccEmail">邮箱账号 *</label>
+<input class="cell-input mono" id="newAccEmail" placeholder="例如 user123@162i.com" type="text"/>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem">
+<div class="field-group">
+<label class="field-label" for="newAccLast">英文姓氏 (Last Name)</label>
+<input class="cell-input" id="newAccLast" type="text"/>
+</div>
+<div class="field-group">
+<label class="field-label" for="newAccFirst">英文名字 (First Name)</label>
+<input class="cell-input" id="newAccFirst" type="text"/>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 110px 1fr; gap: 0.65rem">
+<div class="field-group">
+<label class="field-label" for="newAccBirthday">出生日期 (YYYY-MM-DD)</label>
+<input class="cell-input mono" id="newAccBirthday" placeholder="2000-05-18" type="text"/>
+</div>
+<div class="field-group">
+<label class="field-label" for="newAccGender">性别</label>
+<select class="cell-select" id="newAccGender">
+<option value="女">女</option>
+<option value="男">男</option>
+</select>
+</div>
+<div class="field-group">
+<label class="field-label" for="newAccPassword">FB 注册密码 (≤10位)</label>
+<input class="cell-input mono" id="newAccPassword" type="text"/>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 130px 1fr; gap: 0.65rem">
+<div class="field-group">
+<label class="field-label" for="newAccClientId">收码方式 (clientId)</label>
+<input class="cell-input mono" id="newAccClientId" type="text" value="162i"/>
+</div>
+<div class="field-group">
+<label class="field-label" for="newAccToken">邮箱密码 / refreshToken</label>
+<input class="cell-input mono" id="newAccToken" type="text" value=""/>
+</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle)">
+<button class="btn btn-sm" onclick="fillModalRandomEnglish()" type="button">重新随机一套英文资料</button>
+<div style="display: flex; gap: 0.5rem">
+<button class="btn" onclick="closeTopLayer(document.getElementById('addAccountDialog'))" type="button">取消</button>
+<button class="btn btn-primary" onclick="confirmAddAccountFromModal()" type="button">确认添加并保存</button>
+</div>
+</div>
+</div>
+</dialog>
+<dialog class="modal" id="appUpdateDialog" aria-labelledby="appUpdateTitle" closedby="any">
+<div class="card-header"><h2 id="appUpdateTitle">版本更新</h2><button class="btn btn-quiet" type="button" onclick="closeTopLayer(document.getElementById('appUpdateDialog'))">关闭</button></div>
+<p id="appUpdateMessage" role="status">正在检查 GitHub Release…</p><p id="appUpdateNotes" style="white-space:pre-wrap;font-size:12px;color:var(--text-secondary);margin:18px 0;max-height:260px;overflow:auto"></p>
+<div class="quick-actions"><button class="btn btn-primary" id="appInstallUpdateBtn" type="button" onclick="installAppUpdate()" hidden>下载并更新</button><a class="text-button" id="appReleaseLink" target="_blank" rel="noopener noreferrer" hidden>查看发布版本</a></div></dialog>
+<div id="toastContainer" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+    const state = {
+      accounts: [],
+      selectedIndices: new Set(),
+      dirty: false,
+      lastLogSeq: 0,
+      taskRunning: false,
+      isStartingTask: false,
+      eventSource: null,
+      mailhub: null,
+      proxy: null,
+      metrics: null,
+      proxyPoolDirty: false,
+      proxyPoolBusy: false,
+      latestExitIp: '',
+      latestCountry: '',
+    };
+
+    // Top-Layer Exit Animation Fallback (modern-web-guidance: animate-to-from-top-layer & dialog)
+    let supportsDisplayTransition;
+    function canTransitionDisplay() {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+        return false;
+      }
+      const probe = document.createElement('div');
+      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = 'none';
+      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+      probe.remove();
+      return supportsDisplayTransition;
+    }
+
+    function supportsTopLayerExit() {
+      return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+    }
+
+    async function closeTopLayer(element) {
+      if (!element || !element.open) return;
+      if (!supportsTopLayerExit()) {
+        element.setAttribute('data-closing', '');
+        const animations = element.getAnimations({ subtree: true });
+        if (animations.length > 0) {
+          await Promise.race([
+            Promise.allSettled(animations.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 400)),
+          ]);
+        }
+        if (!element.hasAttribute('data-closing')) return;
+        element.removeAttribute('data-closing');
+      }
+      element.close();
+    }
+
+    async function checkAppUpdate() {
+      const dialog = document.getElementById('appUpdateDialog');
+      const message = document.getElementById('appUpdateMessage');
+      const install = document.getElementById('appInstallUpdateBtn');
+      const link = document.getElementById('appReleaseLink');
+      install.hidden = link.hidden = true;
+      document.getElementById('appUpdateNotes').textContent = '';
+      message.textContent = '正在检查 GitHub Release…';
+      dialog.showModal();
+      try {
+        const response = await fetch('/api/update/check');
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || '检查更新失败');
+        message.textContent = data.available ? `发现新版本 ${data.latest}（当前 ${data.current}）。更新保留账号、配置与记录。` : (data.message || `当前已是最新版本 ${data.current}。`);
+        document.getElementById('appUpdateNotes').textContent = data.notes || '';
+        install.hidden = !data.available || !data.install_supported;
+        install.disabled = state.taskRunning;
+        if (data.release_url && data.release_url.startsWith('https://github.com/Bow9Chaoqun/facebook-workbench/releases/')) {
+          link.href = data.release_url; link.hidden = false;
+        }
+        if (data.available && state.taskRunning) message.textContent += ' 请先停止注册任务再更新。';
+      } catch (error) { message.textContent = error.message; }
+    }
+
+    async function installAppUpdate() {
+      const button = document.getElementById('appInstallUpdateBtn');
+      const message = document.getElementById('appUpdateMessage');
+      button.disabled = true; message.textContent = '正在下载并校验更新，请保持程序打开…';
+      try {
+        const response = await fetch('/api/update/install', {method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || '更新失败');
+        message.textContent = data.message;
+        setTimeout(() => location.reload(), 12000);
+      } catch (error) {message.textContent = error.message; button.disabled = false;}
+    }
+
+    async function saveMailboxSettings(input) {
+      if (!input.value) return;
+      const hint = document.getElementById('mailboxPasswordHint');
+      try {
+        const response = await fetch('/api/mailhub/settings', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:input.value})});
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || '保存失败');
+        input.value = ''; input.placeholder = '已设置；输入新密码可更换'; hint.textContent = '已保存到本机。';
+      } catch (error) {hint.textContent = error.message;}
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => {
+          el.remove();
+        }, 250);
+      }, 3600);
+    }
+
+    function markDirty(isDirty) {
+      state.dirty = isDirty;
+      const saveBtn = document.getElementById('saveAccountsBtn');
+      if (saveBtn) {
+        saveBtn.textContent = isDirty ? '保存修改 · 未保存' : '保存修改';
+      }
+    }
+
+    // One small Canvas owns the task visual; business events remain the source of progress.
+    const registrationProgress = (() => {
+      const canvas = document.getElementById('registrationCanvas');
+      const label = document.getElementById('registrationStage');
+      const value = document.getElementById('registrationPercent');
+      const meter = document.getElementById('registrationMeter');
+      const announcement = document.getElementById('registrationAnnouncement');
+      const pause = document.getElementById('registrationMotion');
+      const panel = document.getElementById('panel-console');
+      const ctx = canvas.getContext('2d');
+      if (!ctx || !window.Path2D) return {update() {}};
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let tier = (navigator.hardwareConcurrency <= 2 || navigator.deviceMemory <= 2) ? 1 : 0;
+      const dpr = tier === 0 ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+      canvas.width = canvas.height = 220 * dpr;
+      ctx.scale(dpr, dpr);
+      const stages = {
+        allocating_environment: [0, '分配代理与环境'], environment_ready: [15, '代理与环境已就绪'],
+        mailbox_probe: [20, '检查邮箱接口'], open_form: [30, '加载注册页'],
+        filling: [45, '填写资料'], filling_retry: [45, '重新填写资料'],
+        registration_form_refresh: [30, '恢复注册表单'], registration_form_refreshed: [30, '注册表单已恢复'],
+        registration_submit_pending: [55, '提交注册资料'], registration_submitted: [60, '核对注册结果'],
+        registration_error_refresh_pending: [60, '恢复注册表单'], registration_error_refreshed: [60, '注册表单已恢复'],
+        registration_retry_submit_pending: [60, '重新提交注册资料'], registration_retry_submitted: [60, '核对注册结果'],
+        name_policy_retry: [45, '更换姓名并重试'],
+        waiting_mail: [70, '邮箱验证 · 等待验证码'], waiting_mail_retry: [70, '邮箱验证 · 等待重发邮件'],
+        code_resend_pending: [70, '邮箱验证 · 准备重发'], code_resent: [75, '邮箱验证 · 已重发'],
+        verification_submit_pending: [85, '邮箱验证 · 提交验证码'], verification_submitted: [90, '邮箱验证 · 核对结果'],
+        saving_results: [95, '保存注册结果'], verified: [95, '注册已验证 · 保存完成'],
+        closing_environment: [98, '关闭当前环境'], completed: [100, '注册成功 · 环境已关闭'],
+      };
+      const errors = {
+        interrupted: '任务已停止 · 本次尝试已中断', cleanup_failed: '注册已验证 · 环境关闭未确认',
+        network_failure_detected: '网络异常 · 本次尝试未完成', needs_manual: '本次注册未完成 · 请查看记录',
+        submitted_unverified: '已提交注册 · 邮箱验证未完成', registration_form_failed: '注册表单失败 · 本次尝试已结束',
+        failed_attempt_recorded: '注册失败 · 已记录本次结果', attempt_failed: '本次尝试未完成',
+        task_ended: '任务已结束 · 本次结果未确认',
+      };
+      const palettes = [
+        {line: '#d2d2d7', ghost: '#e8e8ed', edge: '#a1a1a6', crack: '#ffffff'},
+        {line: '#424245', ghost: '#303238', edge: '#737680', crack: '#f5f5f7'},
+      ];
+      let palette = palettes[document.body.classList.contains('dark-theme') ? 1 : 0];
+      const logo = new Path2D();
+      logo.addPath(new Path2D('M279.14 288l14.22-92.66h-88.91V135.2c0-25.35 12.42-50.06 52.24-50.06H297V6.26S260.36 0 225.36 0C152.22 0 104.42 44.38 104.42 124.72v70.62H23.11V288h81.31v224h100.2V288z'),
+        new DOMMatrix([.28, 0, 0, .28, 65, 38]));
+      const ring = new Path2D(); ring.arc(110, 110, 88, 0, Math.PI * 2);
+      const badge = new Path2D(); badge.arc(171, 170, 12, 0, Math.PI * 2);
+      const check = new Path2D('M165 170l4 4 8-9');
+      const sweep = new Path2D(); sweep.rect(-18, -145, 36, 290);
+      const blue = ctx.createLinearGradient(0, 38, 0, 182);
+      blue.addColorStop(0, '#4094ff'); blue.addColorStop(1, '#1877F2');
+      const green = ctx.createLinearGradient(0, 38, 0, 182);
+      green.addColorStop(0, '#34d399'); green.addColorStop(1, '#059669');
+      const crystal = ctx.createLinearGradient(70, 38, 150, 182);
+      crystal.addColorStop(0, '#d9eaff'); crystal.addColorStop(.5, '#6ba9f9'); crystal.addColorStop(1, '#b7d2f5');
+      const shine = ctx.createLinearGradient(-18, 0, 18, 0);
+      shine.addColorStop(0, 'rgba(255,255,255,0)'); shine.addColorStop(.5, 'rgba(255,255,255,.65)');
+      shine.addColorStop(1, 'rgba(255,255,255,0)');
+      const cracks = new Path2D();
+      const shards = [];
+      // Five cut bands, with one extra facet: exactly eleven stable crystal pieces.
+      for (let row = 0; row < 5; row++) {
+        const top = 38 + row * 28.8, bottom = top + 28.8;
+        const polygons = row === 2
+          ? [[[70, top], [150, top], [110, (top + bottom) / 2]],
+             [[150, top], [150, bottom], [70, bottom], [110, (top + bottom) / 2]],
+             [[70, top], [110, (top + bottom) / 2], [70, bottom]]]
+          : [[[70, top], [150, top], [row % 2 ? 150 : 70, bottom]],
+             [[row % 2 ? 70 : 150, top], [150, bottom], [70, bottom]]];
+        for (const points of polygons) {
+          const path = new Path2D(); let x = 0, y = 0;
+          path.moveTo(points[0][0], points[0][1]);
+          for (const point of points) {path.lineTo(point[0], point[1]); x += point[0]; y += point[1];}
+          path.closePath(); cracks.addPath(path);
+          x /= points.length; y /= points.length;
+          shards.push({path, x, y, dx: (x - 110) * .42, dy: (y - 110) * .27 - 5,
+            turn: (shards.length % 2 ? 1 : -1) * (.035 + row * .008)});
+        }
+      }
+      let mode = 'idle', attempt = '', revision = -1, target = 0, level = 0, raf = 0;
+      let terminalAt = 0, terminalFrom = 0, impulseAt = -10000, lastPaint = 0;
+      let visible = false, paused = false, frameCount = 0, frameSamples = new Float32Array(40);
+      canvas.dataset.lite = reduced.matches ? '2' : String(tier);
+      canvas.dataset.state = mode;
+      canvas.dataset.animating = 'false';
+      const clamp = n => Math.max(0, Math.min(1, n));
+      const ease = n => 1 - Math.pow(1 - clamp(n), 3);
+      function water(y, wave, phase, fill, alpha) {
+        ctx.globalAlpha = alpha; ctx.fillStyle = fill;
+        ctx.beginPath(); ctx.moveTo(60, 190); ctx.lineTo(60, y);
+        for (let x = 60; x < 160; x += 50) {
+          const a = Math.sin(phase + x * .045) * wave;
+          const b = Math.sin(phase + (x + 50) * .045) * wave;
+          ctx.bezierCurveTo(x + 17, y + a, x + 33, y + b, x + 50, y + b);
+        }
+        ctx.lineTo(160, 190); ctx.closePath(); ctx.fill();
+      }
+      function paint(now, still) {
+        const age = Math.max(0, now - terminalAt);
+        const impulseAge = Math.max(0, now - impulseAt);
+        const wobble = still ? 0 : Math.sin(impulseAge * .019) * Math.exp(-impulseAge / 400) * 3;
+        const wave = still || mode !== 'running' ? 0 : 1.5 + Math.abs(wobble);
+        const phase = still ? 0 : now * .0018;
+        ctx.clearRect(0, 0, 220, 220);
+        ctx.globalAlpha = 1; ctx.lineWidth = 1; ctx.strokeStyle = palette.line; ctx.stroke(ring);
+        ctx.save(); ctx.translate(110, 110);
+        const bounceAge = clamp((age - 360) / 900);
+        const bounce = mode === 'success' && !still ? Math.sin(bounceAge * Math.PI * 2) * .02 * (1 - bounceAge) : 0;
+        ctx.scale(1 + bounce, 1 + bounce); ctx.translate(-110, -110);
+        if (mode === 'failed' && !still && age >= 280) {
+          const spread = ease((age - 280) / 2100);
+          const opacity = 1 - ease((age - 850) / 1550);
+          for (let i = 0; i < shards.length; i++) {
+            const shard = shards[i];
+            ctx.save(); ctx.translate(shard.x + shard.dx * spread, shard.y + shard.dy * spread);
+            ctx.rotate(shard.turn * spread); ctx.translate(-shard.x, -shard.y);
+            ctx.clip(shard.path); ctx.globalAlpha = opacity * .7; ctx.fillStyle = crystal; ctx.fill(logo);
+            ctx.clip(logo); ctx.strokeStyle = palette.crack; ctx.lineWidth = .7; ctx.globalAlpha = opacity * .8;
+            ctx.stroke(shard.path); ctx.restore();
+          }
+        } else if (mode === 'failed') {
+          ctx.globalAlpha = still ? .65 : 1; ctx.fillStyle = still || age < 170 ? '#d70015' : crystal; ctx.fill(logo);
+          ctx.save(); ctx.clip(logo); ctx.strokeStyle = palette.crack; ctx.lineWidth = .65;
+          ctx.globalAlpha = still ? .6 : clamp((age - 60) / 120); ctx.stroke(cracks); ctx.restore();
+        } else {
+          ctx.globalAlpha = 1; ctx.fillStyle = palette.ghost; ctx.fill(logo);
+          ctx.save(); ctx.clip(logo);
+          let drawnLevel = level;
+          if (mode === 'success') drawnLevel = still ? 1 : terminalFrom + (1 - terminalFrom) * ease(age / 360);
+          const y = 183 - drawnLevel * 147 + wobble * .3;
+          if (drawnLevel > 0) {
+            water(y - 2, wave, phase + 1.7, blue, .42);
+            water(y + 1, wave, phase, blue, 1);
+            if (mode === 'success') water(y - 2, 0, 0, green, still ? 1 : ease((age - 360) / 360));
+          }
+          if (mode === 'success' && !still && age > 600 && age < 1250) {
+            ctx.globalAlpha = 1; ctx.translate(40 + ease((age - 600) / 650) * 150, 110); ctx.rotate(.5);
+            ctx.fillStyle = shine; ctx.fill(sweep);
+          }
+          ctx.restore(); ctx.globalAlpha = .5; ctx.strokeStyle = palette.edge; ctx.lineWidth = .65; ctx.stroke(logo);
+        }
+        ctx.restore(); ctx.globalAlpha = 1;
+        if (mode === 'success') {
+          ctx.globalAlpha = still ? 1 : ease((age - 550) / 300); ctx.fillStyle = '#059669'; ctx.fill(badge);
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(check);
+        }
+        ctx.globalAlpha = 1;
+      }
+      function staticMotion() {return paused || reduced.matches || tier === 2;}
+      function stop() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0; lastPaint = 0; frameCount = 0;
+        canvas.dataset.animating = 'false';
+      }
+      function active(now) {
+        return mode === 'running' || ((mode === 'success' || mode === 'failed') && now - terminalAt < (mode === 'success' ? 1350 : 2400));
+      }
+      function frame(now) {
+        raf = 0;
+        if (!visible || document.hidden || !panel.classList.contains('active')) {stop(); return;}
+        if (staticMotion()) {paint(now, true); stop(); return;}
+        if (lastPaint && now - lastPaint < (tier === 1 ? 31 : 15.5)) {raf = requestAnimationFrame(frame); return;}
+        const dt = lastPaint ? now - lastPaint : 16;
+        if (lastPaint && now - impulseAt > 1000) {
+          frameSamples[frameCount++] = dt;
+          if (frameCount === 40) {
+            frameSamples.sort(); const median = frameSamples[20]; frameCount = 0;
+            if ((tier === 0 && median > 24) || (tier === 1 && median > 45)) {
+              tier++; canvas.dataset.lite = String(tier);
+              if (tier === 2) pause.hidden = true;
+            }
+          }
+        }
+        lastPaint = now;
+        level += (target - level) * (1 - Math.exp(-dt / 180));
+        if (Math.abs(target - level) < .0001) level = target;
+        paint(now, tier === 2);
+        if (active(now) && tier < 2) raf = requestAnimationFrame(frame);
+        else stop();
+      }
+      function refresh() {
+        const now = performance.now();
+        stop();
+        if (staticMotion()) level = target;
+        paint(now, staticMotion());
+        if (visible && !document.hidden && panel.classList.contains('active') && !staticMotion() && active(now)) {
+          canvas.dataset.animating = 'true'; raf = requestAnimationFrame(frame);
+        }
+      }
+      function update(task) {
+        if (!task || !Number.isFinite(task.progress_seq) || task.progress_seq <= revision) return;
+        revision = task.progress_seq;
+        const event = task.registration_progress;
+        if (!event) {
+          attempt = ''; mode = 'idle'; target = level = 0;
+          label.textContent = task.running ? '准备执行 · 等待阶段上报' : '等待开始';
+          value.textContent = '0%'; meter.setAttribute('aria-valuenow', '0');
+          meter.setAttribute('aria-valuetext', label.textContent); pause.hidden = true;
+          canvas.dataset.state = mode; announcement.textContent = label.textContent; refresh(); return;
+        }
+        if (attempt !== event.attempt) {attempt = event.attempt; target = level = 0; mode = 'idle';}
+        const step = stages[event.stage];
+        const nextTarget = event.state === 'success' ? 1 : (step ? step[0] / 100 : target);
+        if (nextTarget > target) impulseAt = performance.now();
+        target = Math.max(target, nextTarget);
+        if (mode !== event.state) {
+          terminalAt = performance.now() - Math.max(0, Date.now() - event.time_ms);
+          terminalFrom = level;
+        }
+        mode = event.state;
+        label.textContent = mode === 'failed' ? (errors[event.stage] || '本次注册未完成 · 请查看记录') : (step ? step[1] : '正在执行当前阶段');
+        value.textContent = Math.round(target * 100) + '%';
+        meter.setAttribute('aria-valuenow', String(Math.round(target * 100)));
+        meter.setAttribute('aria-valuetext', label.textContent);
+        pause.hidden = mode !== 'running' || reduced.matches || tier === 2;
+        canvas.dataset.state = mode;
+        announcement.textContent = label.textContent;
+        refresh();
+      }
+      pause.addEventListener('click', () => {
+        paused = !paused; pause.textContent = paused ? '播放动效' : '暂停动效'; refresh();
+      });
+      new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        if (visible) level = target;
+        refresh();
+      }).observe(canvas);
+      document.addEventListener('visibilitychange', refresh);
+      reduced.addEventListener('change', () => {
+        canvas.dataset.lite = reduced.matches ? '2' : String(tier);
+        pause.hidden = mode !== 'running' || reduced.matches || tier === 2; refresh();
+      });
+      new MutationObserver(() => {
+        const next = palettes[document.body.classList.contains('dark-theme') ? 1 : 0];
+        if (next !== palette) {palette = next; refresh();}
+      }).observe(document.body, {attributes: true, attributeFilter: ['class']});
+      paint(performance.now(), true);
+      return {update};
+    })();
+
+    const pageLabels = {dashboard:['工作区','工作总览'],import:['注册','导入邮箱'],console:['注册','自动批量'],accounts:['数据','邮箱列表'],results:['数据','注册结果'],logs:['数据','运行记录'],settings:['配置','注册参数'],proxy:['注册','代理池'],mail:['配置','邮箱配置']};
+    function switchTab(tabId) {
+      if (!pageLabels[tabId]) return;
+      document.querySelectorAll('.side-link').forEach(btn => {
+        const active = btn.dataset.page === tabId;
+        btn.classList.toggle('active', active);
+        if (active) btn.setAttribute('aria-current','page');
+        else btn.removeAttribute('aria-current');
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.id === `panel-${tabId}`));
+      document.getElementById('breadcrumbGroup').textContent = pageLabels[tabId][0];
+      document.getElementById('breadcrumbPage').textContent = pageLabels[tabId][1];
+      const mobileNavWasOpen = document.body.classList.contains('mobile-nav-open');
+      document.body.classList.remove('mobile-nav-open');
+      if (matchMedia('(max-width:734px)').matches) {
+        document.getElementById('sidebarToggle').setAttribute('aria-expanded', 'false');
+        document.getElementById('sidebarToggle').setAttribute('aria-label', '展开侧边栏');
+        if (mobileNavWasOpen) document.getElementById('sidebarToggle').focus();
+      }
+      if (tabId === 'results') loadResultsTab();
+    }
+    function toggleSidebar() {
+      if (matchMedia('(max-width:734px)').matches) {
+        const open = document.body.classList.toggle('mobile-nav-open');
+        document.getElementById('sidebarToggle').setAttribute('aria-expanded', String(open));
+        document.getElementById('sidebarToggle').setAttribute('aria-label', open ? '收起侧边栏' : '展开侧边栏');
+        return;
+      }
+      const collapsed = document.body.classList.toggle('sidebar-collapsed');
+      document.getElementById('sidebarToggle').setAttribute('aria-expanded', String(!collapsed));
+      document.getElementById('sidebarToggle').setAttribute('aria-label', collapsed ? '展开侧边栏' : '收起侧边栏');
+    }
+    function toggleTheme() {
+      const dark = !document.body.classList.contains('dark-theme');
+      document.body.classList.toggle('dark-theme', dark);
+      try { localStorage.setItem('fb-workspace-theme', dark ? 'dark' : 'light'); } catch (_) {}
+    }
+    function openServiceSection(section) {
+      const page = section === 'proxy' ? 'proxy' : 'mail';
+      switchTab(page);
+      window.scrollTo({top:0, behavior:'instant'});
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function syncCompactStatusBar() {
+      const online = Boolean(state.mailhub?.adminLoggedIn);
+      const enabled = Boolean(state.proxy?.enabled);
+      const available = state.proxy?.summary?.available ?? (state.proxy?.nodes || []).filter(n => n.status !== 'dead').length;
+      const proxyLabel = !enabled ? '本机直连' : `SOCKS5 代理池 · ${available} 个候选`;
+      document.getElementById('compactBarDot').className = online ? 'status-dot online' : 'status-dot warn';
+      document.getElementById('compactBarText').textContent = `${online ? '8010 在线' : '8010 待登录'} | ${proxyLabel}`;
+    }
+
+    function syncPolicySummaryUI() {
+      const countVal = parseInt(document.getElementById('mailhubCreateCount')?.value || '5', 10);
+      const replenishOn = Boolean(document.getElementById('mailhubAutoReplenish')?.checked);
+      const proxyOn = Boolean(state.proxy?.enabled);
+      const totalHub = state.mailhub?.total_in_hub ?? '--';
+
+      const batchEl = document.getElementById('summaryBatchCount');
+      const repEl = document.getElementById('summaryReplenishMode');
+      const proxyEl = document.getElementById('summaryProxyMode');
+
+      if (batchEl) batchEl.textContent = `${countVal} 个/批 · 库存 ${totalHub}`;
+      if (repEl) {
+        repEl.textContent = replenishOn ? '开启 (不停机)' : '仅跑当前队列';
+        repEl.style.color = 'var(--text-primary)';
+      }
+      if (proxyEl) {
+        proxyEl.textContent = proxyOn ? (state.proxy.strategy === 'random' ? '代理池随机' : '代理池轮询') : '本机直连';
+        proxyEl.style.color = 'var(--text-primary)';
+      }
+    }
+
+    function updateTaskUI(task) {
+      registrationProgress.update(task);
+      state.taskRunning = Boolean(task && task.running);
+      document.getElementById('consoleTaskTitle').textContent = state.taskRunning ? (task.task_title || '正在执行') : '空闲待命';
+      const dot = document.getElementById('taskDot');
+      const text = document.getElementById('taskStatusText');
+      const heroBtn = document.getElementById('heroAutomationBtn');
+      const quickBtn = document.getElementById('quickCreateStartBtn');
+
+      if (task && task.running) {
+        dot.className = 'status-dot running';
+        text.textContent = `正在运行：${task.task_title || task.task_key}`;
+        if (heroBtn) {
+          heroBtn.className = 'btn btn-danger cta-hero-btn is-running';
+          heroBtn.textContent = '停止当前任务';
+        }
+        if (quickBtn) quickBtn.disabled = true;
+      } else {
+        dot.className = 'status-dot';
+        if (task && task.finished_at) {
+          text.textContent = `空闲（上次退出码 ${task.exit_code ?? 0}）`;
+        } else {
+          text.textContent = '空闲待命';
+        }
+        if (heroBtn) {
+          heroBtn.className = 'btn btn-primary cta-hero-btn';
+          heroBtn.textContent = '开始执行';
+        }
+        if (quickBtn) quickBtn.disabled = false;
+      }
+    }
+
+    async function handleHeroAutomationClick() {
+      if (state.isStartingTask) return;
+      if (state.taskRunning) {
+        await stopTask();
+      } else {
+        await startTask('register');
+      }
+    }
+
+    function updateMetricsUI(metrics) {
+      if (!metrics) return;
+      state.metrics = metrics;
+      document.getElementById('kpiTotal').textContent = metrics.total ?? 0;
+      document.getElementById('kpiSuccess').textContent = metrics.success ?? 0;
+      document.getElementById('kpiFailed').textContent = metrics.failed ?? 0;
+      document.getElementById('kpiUnused').textContent = metrics.unused ?? 0;
+      document.getElementById('kpiUsed').textContent = metrics.used ?? 0;
+      document.getElementById('kpiRate').textContent = `${metrics.rate ?? 0}%`;
+      document.getElementById('kpiStatusLabel').textContent = metrics.status_label || '当前账号队列';
+      const total = Math.max(0, Number(metrics.total) || 0);
+      const success = Math.max(0, Number(metrics.success) || 0);
+      const failed = Math.max(0, Number(metrics.failed) || 0);
+      const unused = Math.max(0, Number(metrics.unused) || 0);
+      const counts = [success, failed, Math.max(0, total - success - failed - unused), unused];
+      ['spectrumSuccess','spectrumFailed','spectrumOther','spectrumUnused'].forEach((id,index) => {
+        document.getElementById(id).style.width = `${total ? counts[index] / total * 100 : 0}%`;
+      });
+      const usedPercent = total ? Math.min(100, Math.round((Number(metrics.used) || 0) / total * 100)) : 0;
+      document.getElementById('queueSpectrum').setAttribute('aria-valuenow', String(usedPercent));
+      document.getElementById('queueSpectrum').setAttribute('aria-valuetext', `已使用 ${usedPercent}%；成功 ${success}，失败 ${failed}，其他已使用 ${counts[2]}，待注册 ${unused}`);
+      document.getElementById('queueSpectrum').title = `成功 ${success} · 失败 ${failed} · 其他已使用 ${counts[2]} · 待注册 ${unused}`;
+      document.getElementById('queueUsageLabel').textContent = total ? `队列已使用 ${usedPercent}%` : '暂无账号，请先导入邮箱';
+    }
+
+    function updateMailhubUI(mh) {
+      if (!mh) return;
+      state.mailhub = mh;
+      const mailboxPassword = document.getElementById('mailboxPasswordInput');
+      if (mailboxPassword && mh.mailbox_password_configured) mailboxPassword.placeholder = '已设置；输入新密码可更换';
+      document.getElementById('mailPageInventory').textContent = mh.total_in_hub ?? '—';
+      document.getElementById('mailPageUnimported').textContent = mh.unimported_count ?? '—';
+      document.getElementById('mailPageState').textContent = mh.adminLoggedIn ? '管理后台已连接' : '管理后台待登录';
+
+      document.getElementById('dashboardMailStatus').textContent = mh.adminLoggedIn ? `162i 邮箱服务在线 · 库存 ${mh.total_in_hub ?? 0}` : '162i 邮箱服务待登录';
+      document.getElementById('dashboardMailDot').className = mh.adminLoggedIn ? 'status-dot online' : 'status-dot warn';
+      const badge = document.getElementById('mailhubAdminBadge');
+      const headerDot = document.getElementById('headerMailhubDot');
+      const headerText = document.getElementById('headerMailhubText');
+
+      if (mh.adminLoggedIn) {
+        if (badge) {
+          badge.className = 'badge success';
+          badge.textContent = `8010 在线 (${mh.adminUsername || 'admin'})`;
+        }
+        if (headerDot) headerDot.className = 'status-dot online';
+        if (headerText) headerText.textContent = `162i 8010 在线 · 库存 ${mh.total_in_hub ?? 0}`;
+      } else {
+        if (badge) {
+          badge.className = 'badge warn';
+          badge.textContent = '8010 待登录';
+        }
+        if (headerDot) headerDot.className = 'status-dot warn';
+        if (headerText) headerText.textContent = '162i 8010 待登录';
+      }
+      syncPolicySummaryUI();
+      syncCompactStatusBar();
+    }
+
+    function classifyRowStatus(row) {
+      const st = (row.status && row.status.state) || 'not_started';
+      if (st === 'verified') return 'success';
+      if (st === 'not_started' || st === 'not_submitted_confirmed') return 'pending';
+      if (['needs_manual', 'submitted_unverified', 'registration_form_failed', 'failed_attempt_recorded', 'interrupted'].includes(st)) {
+        return 'failed';
+      }
+      return 'other';
+    }
+
+    function getFilteredAccountIndices() {
+      const query = (document.getElementById('accountSearchInput')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('accountStatusFilter')?.value || 'all';
+      const indices = [];
+
+      state.accounts.forEach((row, idx) => {
+        if (statusFilter !== 'all') {
+          const cat = classifyRowStatus(row);
+          if (cat !== statusFilter) return;
+        }
+        if (query) {
+          const hay = `${row.id} ${row.email} ${row.last_name} ${row.first_name} ${row.birthday} ${row.gender} ${row.status?.state_label || ''} ${row.status?.ip || ''} ${row.status?.country || ''} ${row.status?.message || ''}`.toLowerCase();
+          if (!hay.includes(query)) return;
+        }
+        indices.push(idx);
+      });
+      return indices;
+    }
+
+    function updateBatchSelectionButtons() {
+      // Prune out-of-range indices
+      for (const idx of Array.from(state.selectedIndices)) {
+        if (idx < 0 || idx >= state.accounts.length) {
+          state.selectedIndices.delete(idx);
+        }
+      }
+      const count = state.selectedIndices.size;
+      const delBtn = document.getElementById('batchDeleteBtn');
+      const resetBtn = document.getElementById('batchResetBtn');
+      if (delBtn) {
+        delBtn.disabled = count === 0;
+        delBtn.hidden = count === 0;
+        delBtn.textContent = `删除选中 (${count})`;
+      }
+      if (resetBtn) {
+        resetBtn.disabled = count === 0;
+        resetBtn.hidden = count === 0;
+      }
+      const filtered = getFilteredAccountIndices();
+      const selectAll = document.getElementById('selectAllAccountsCheckbox');
+      if (selectAll) {
+        selectAll.checked = filtered.length > 0 && filtered.every(i => state.selectedIndices.has(i));
+      }
+    }
+
+    function toggleCredentialColumns() {
+      const show = document.getElementById('toggleCredCols')?.checked;
+      const tbl = document.getElementById('accountsDataTable');
+      if (tbl) {
+        tbl.classList.toggle('show-creds', Boolean(show));
+      }
+    }
+
+    function renderAccountTable() {
+      const tbody = document.getElementById('accountsTableBody');
+      const filteredIndices = getFilteredAccountIndices();
+      const hint = document.getElementById('filteredCountHint');
+      if (hint) {
+        hint.textContent = filteredIndices.length === state.accounts.length
+          ? `共 ${state.accounts.length} 条`
+          : `筛选出 ${filteredIndices.length} / ${state.accounts.length} 条`;
+      }
+
+      tbody.innerHTML = '';
+
+      if (filteredIndices.length === 0) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan="14" style="text-align:center; padding: 2.2rem; color: var(--text-muted);">当前没有匹配的账号，可新增账号或前往“导入邮箱”。</td>`;
+        tbody.appendChild(tr);
+        updateBatchSelectionButtons();
+        return;
+      }
+
+      filteredIndices.forEach((idx) => {
+        const row = state.accounts[idx];
+        const st = row.status || { state_label: '未开始', badge: 'neutral', message: '', ip: '', country: '' };
+        const ipCountryStr = (st.ip || st.country)
+          ? `${st.ip || '未知'} · ${st.country || '未知'}`
+          : '-';
+        const isSelected = state.selectedIndices.has(idx);
+        const tr = document.createElement('tr');
+        if (isSelected) tr.classList.add('row-selected');
+
+        const genderVal = (row.gender || '').trim();
+        const isFemale = genderVal === '女';
+        const isMale = genderVal === '男';
+
+        tr.innerHTML = `
+          <td style="text-align: center;">
+            <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelectRow(${idx}, this.checked)" />
+          </td>
+          <td><input class="cell-input mono" value="${escapeHtml(row.id)}" onchange="updateCell(${idx}, 'id', this.value)" /></td>
+          <td><input class="cell-input mono" value="${escapeHtml(row.email)}" onchange="updateCell(${idx}, 'email', this.value)" /></td>
+          <td><input class="cell-input" value="${escapeHtml(row.last_name)}" onchange="updateCell(${idx}, 'last_name', this.value)" /></td>
+          <td><input class="cell-input" value="${escapeHtml(row.first_name)}" onchange="updateCell(${idx}, 'first_name', this.value)" /></td>
+          <td><input class="cell-input mono" value="${escapeHtml(row.birthday)}" placeholder="YYYY-MM-DD" onchange="updateCell(${idx}, 'birthday', this.value)" /></td>
+          <td>
+            <select class="cell-select" onchange="updateCell(${idx}, 'gender', this.value)">
+              <option value="女" ${isFemale ? 'selected' : ''}>女</option>
+              <option value="男" ${isMale ? 'selected' : ''}>男</option>
+              ${(!isFemale && !isMale && genderVal) ? `<option value="${escapeHtml(genderVal)}" selected>${escapeHtml(genderVal)}</option>` : ''}
+            </select>
+          </td>
+          <td><input class="cell-input mono" value="${escapeHtml(row.password)}" onchange="updateCell(${idx}, 'password', this.value)" /></td>
+          <td class="cred-col"><input class="cell-input mono" value="${escapeHtml(row.clientId || '162i')}" onchange="updateCell(${idx}, 'clientId', this.value)" /></td>
+          <td class="cred-col"><input class="cell-input mono" value="${escapeHtml(row.refreshToken || '')}" onchange="updateCell(${idx}, 'refreshToken', this.value)" /></td>
+          <td><span class="badge ${escapeHtml(st.badge || 'neutral')}">${escapeHtml(st.state_label || '未开始')}</span></td>
+          <td class="mono" style="color: var(--text-secondary); font-size: 0.74rem; white-space: nowrap;">${escapeHtml(ipCountryStr)}</td>
+          <td style="color: var(--text-secondary); font-size: 0.74rem; max-width: 240px;">${escapeHtml(st.message || '-')}</td>
+          <td>
+            <details class="action-menu row-menu"><summary aria-label="账号 ${escapeHtml(row.id)} 的操作">操作</summary>
+              <div class="action-menu-content">
+                <button class="btn btn-sm" onclick="randomizeSingleRow(${idx})" title="重新生成该行资料并保存">更换资料</button>
+                <button class="btn btn-sm" onclick="resetSingleRowStatus(${idx})">重置状态</button>
+                <button class="btn btn-sm btn-danger" onclick="removeAccountRow(${idx})">删除账号</button>
+              </div>
+            </details>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updateBatchSelectionButtons();
+    }
+
+    function toggleSelectRow(index, checked) {
+      if (checked) {
+        state.selectedIndices.add(index);
+      } else {
+        state.selectedIndices.delete(index);
+      }
+      renderAccountTable();
+    }
+
+    function toggleSelectAllAccounts(checked) {
+      const filtered = getFilteredAccountIndices();
+      filtered.forEach(idx => {
+        if (checked) {
+          state.selectedIndices.add(idx);
+        } else {
+          state.selectedIndices.delete(idx);
+        }
+      });
+      renderAccountTable();
+    }
+
+    function updateCell(index, field, value) {
+      if (!state.accounts[index]) return;
+      state.accounts[index][field] = value;
+      markDirty(true);
+    }
+
+    // Create (增) - Modal workflow
+    async function openAddAccountModal() {
+      const dialog = document.getElementById('addAccountDialog');
+      const nextId = state.accounts.length + 1;
+      document.getElementById('newAccId').value = String(nextId);
+      document.getElementById('newAccEmail').value = '';
+      document.getElementById('newAccClientId').value = '162i';
+      document.getElementById('newAccToken').value = '';
+      await fillModalRandomEnglish();
+      dialog.showModal();
+      document.getElementById('newAccEmail').focus();
+    }
+
+    async function fillModalRandomEnglish() {
+      try {
+        const res = await fetch('/api/accounts/generate-english', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'single' }),
+        });
+        const data = await res.json();
+        if (data.ok && data.profile) {
+          document.getElementById('newAccLast').value = data.profile['姓氏'] || '';
+          document.getElementById('newAccFirst').value = data.profile['名字'] || '';
+          document.getElementById('newAccBirthday').value = data.profile['出生日期'] || '';
+          document.getElementById('newAccGender').value = data.profile['性别'] || '女';
+          document.getElementById('newAccPassword').value = data.profile['密码'] || '';
+        }
+      } catch (_) {}
+    }
+
+    async function confirmAddAccountFromModal() {
+      const email = document.getElementById('newAccEmail').value.trim();
+      if (!email || !email.includes('@')) {
+        showToast('请输入有效的邮箱账号（如 xxx@162i.com）', 'error');
+        return;
+      }
+      const newRow = {
+        id: document.getElementById('newAccId').value.trim() || String(state.accounts.length + 1),
+        email,
+        last_name: document.getElementById('newAccLast').value.trim(),
+        first_name: document.getElementById('newAccFirst').value.trim(),
+        birthday: document.getElementById('newAccBirthday').value.trim(),
+        gender: document.getElementById('newAccGender').value.trim() || '女',
+        password: document.getElementById('newAccPassword').value.trim(),
+        clientId: document.getElementById('newAccClientId').value.trim() || '162i',
+        refreshToken: document.getElementById('newAccToken').value.trim(),
+        status: { state: 'not_started', state_label: '未开始', badge: 'neutral', message: '' },
+      };
+      state.accounts.push(newRow);
+      const saved = await saveAccountsToExcel();
+      if (saved) {
+        closeTopLayer(document.getElementById('addAccountDialog'));
+      } else {
+        state.accounts.pop();
+      }
+    }
+
+    // Update (改) - Single row random profile & immediate save
+    async function randomizeSingleRow(index) {
+      if (!state.accounts[index]) return;
+      try {
+        const res = await fetch('/api/accounts/generate-english', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'single' }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || '生成英文资料失败', 'error');
+          return;
+        }
+        const p = data.profile;
+        state.accounts[index].last_name = p['姓氏'];
+        state.accounts[index].first_name = p['名字'];
+        state.accounts[index].birthday = p['出生日期'];
+        state.accounts[index].gender = p['性别'];
+        state.accounts[index].password = p['密码'];
+        await saveAccountsToExcel();
+      } catch (err) {
+        showToast(`生成英文资料失败：${err.message}`, 'error');
+      }
+    }
+
+    // Update (改) - Reset status to 'not_started'
+    async function resetSingleRowStatus(index) {
+      const row = state.accounts[index];
+      if (!row || !row.email) return;
+      await resetEmailsStatus([row.email]);
+    }
+
+    async function resetSelectedAccountStatus() {
+      const emails = Array.from(state.selectedIndices)
+        .map(i => state.accounts[i]?.email)
+        .filter(Boolean);
+      if (emails.length === 0) return;
+      await resetEmailsStatus(emails);
+    }
+
+    async function resetEmailsStatus(emails) {
+      try {
+        const res = await fetch('/api/accounts/reset-status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ emails }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || '重置状态失败', 'error');
+          return;
+        }
+        state.accounts = data.accounts || [];
+        updateMetricsUI(data.metrics);
+        renderAccountTable();
+        showToast(data.message || '已重置为待注册状态', 'success');
+      } catch (err) {
+        showToast(`重置状态失败：${err.message}`, 'error');
+      }
+    }
+
+    // Delete (删) - Single row, selected rows, failed rows, clear all
+    async function removeAccountRow(index) {
+      const removed = state.accounts[index];
+      state.accounts.splice(index, 1);
+      state.selectedIndices.clear();
+      renderAccountTable();
+      await saveAccountsToExcel();
+      if (removed && removed.email) {
+        showToast(`已删除账号 ${removed.email} 并同步保存`, 'success');
+      }
+    }
+
+    async function removeSelectedAccountRows() {
+      const count = state.selectedIndices.size;
+      if (count === 0) return;
+      if (!confirm(`确定要删除选中的 ${count} 条账号记录并同步保存到 批量账号.xlsx 吗？`)) return;
+      state.accounts = state.accounts.filter((_, idx) => !state.selectedIndices.has(idx));
+      state.selectedIndices.clear();
+      renderAccountTable();
+      await saveAccountsToExcel();
+    }
+
+    async function removeFailedAccountRows() {
+      const before = state.accounts.length;
+      state.accounts = state.accounts.filter(r => classifyRowStatus(r) !== 'failed');
+      const removedCount = before - state.accounts.length;
+      if (removedCount === 0) {
+        showToast('当前列表中没有失败或中断的账号行', 'info');
+        return;
+      }
+      state.selectedIndices.clear();
+      renderAccountTable();
+      await saveAccountsToExcel();
+      showToast(`已清理 ${removedCount} 条失败/中断记录并同步保存`, 'success');
+    }
+
+    async function clearAllAccountRows() {
+      if (state.accounts.length === 0) {
+        showToast('当前表格已经是空的', 'info');
+        return;
+      }
+      if (!confirm(`确定要清空全部 ${state.accounts.length} 条账号资料并同步保存到 批量账号.xlsx 吗？`)) {
+        return;
+      }
+      state.accounts = [];
+      state.selectedIndices.clear();
+      renderAccountTable();
+      await saveAccountsToExcel();
+    }
+
+    async function saveAccountsToExcel() {
+      try {
+        const res = await fetch('/api/accounts/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rows: state.accounts }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || '保存失败', 'error');
+          return false;
+        }
+        state.accounts = data.accounts || [];
+        markDirty(false);
+        updateMetricsUI(data.metrics);
+        if (data.mailhub) updateMailhubUI(data.mailhub);
+        renderAccountTable();
+        showToast(data.message || '账号表已同步保存', 'success');
+        return true;
+      } catch (err) {
+        showToast(`保存请求异常：${err.message}`, 'error');
+        return false;
+      }
+    }
+
+    async function generateEnglishProfiles(mode) {
+      try {
+        const res = await fetch('/api/accounts/generate-english', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode,
+            auto_password: true,
+            rows: state.accounts,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || '生成英文资料失败', 'error');
+          return;
+        }
+        state.accounts = data.accounts || [];
+        markDirty(false);
+        updateMetricsUI(data.metrics);
+        renderAccountTable();
+        showToast(data.message, data.updated_count > 0 ? 'success' : 'info');
+      } catch (err) {
+        showToast(`请求失败：${err.message}`, 'error');
+      }
+    }
+
+    // 162i Mailhub integration
+    function toggleMailhubLoginBox() {
+      const box = document.getElementById('mailhubLoginBox');
+      if (box.style.display === 'none') {
+        box.style.display = 'block';
+        const errBox = document.getElementById('mhLoginError');
+        if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
+        loadMailhubCaptcha();
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    async function loadMailhubCaptcha() {
+      try {
+        const res = await fetch('/api/mailhub/captcha');
+        const data = await res.json();
+        const imgUrl = data.imageDataUrl || data.image;
+        if (data.ok && imgUrl) {
+          document.getElementById('mhCaptchaImg').src = imgUrl;
+        } else {
+          showToast(data.error || '加载 8010 验证码失败', 'error');
+        }
+      } catch (err) {
+        showToast(`获取验证码失败：${err.message}`, 'error');
+      }
+    }
+
+    function togglePasswordVisibility(id, btn) {
+      const input = document.getElementById(id);
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '隐藏';
+        btn.setAttribute('aria-pressed','true');
+        btn.setAttribute('aria-label','隐藏管理员密码');
+      } else {
+        input.type = 'password';
+        btn.textContent = '显示';
+        btn.setAttribute('aria-pressed','false');
+        btn.setAttribute('aria-label','显示管理员密码');
+      }
+    }
+
+    async function submitMailhubLogin() {
+      const username = document.getElementById('mhAdminUser').value.trim();
+      const password = document.getElementById('mhAdminPass').value;
+      const captchaInput = document.getElementById('mhCaptchaCode');
+      const captchaCode = (captchaInput?.value || '').trim();
+      const errBox = document.getElementById('mhLoginError');
+      const loginBtn = document.getElementById('mhLoginBtn');
+
+      if (errBox) {
+        errBox.style.display = 'none';
+        errBox.textContent = '';
+      }
+
+      if (!captchaCode) {
+        if (errBox) {
+          errBox.textContent = '⚠️ 请先输入右侧图片中的 4 位图形验证码';
+          errBox.style.display = 'block';
+        }
+        showToast('请输入 4 位图片验证码', 'error');
+        captchaInput?.focus();
+        return;
+      }
+
+      const origBtnText = loginBtn ? loginBtn.textContent : '连接后台';
+      if (loginBtn) {
+        loginBtn.disabled = true;
+        loginBtn.textContent = '连接中…';
+      }
+
+      try {
+        const res = await fetch('/api/mailhub/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password, captcha: captchaCode, captchaCode }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          const errMsg = data.error || '登录 8010 后台失败';
+          if (errBox) {
+            errBox.textContent = `❌ ${errMsg}（已自动刷新图片，请输入新验证码）`;
+            errBox.style.display = 'block';
+          }
+          showToast(errMsg, 'error');
+          if (captchaInput) {
+            captchaInput.value = '';
+            captchaInput.focus();
+          }
+          loadMailhubCaptcha();
+          return;
+        }
+        if (errBox) errBox.style.display = 'none';
+        if (captchaInput) captchaInput.value = '';
+        document.getElementById('mailhubLoginBox').style.display = 'none';
+        updateMailhubUI(data.mailhub);
+        showToast(data.message || '8010 后台已连接', 'success');
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = `❌ 请求异常：${err.message}`;
+          errBox.style.display = 'block';
+        }
+        showToast(`登录异常：${err.message}`, 'error');
+      } finally {
+        if (loginBtn) {
+          loginBtn.disabled = false;
+          loginBtn.textContent = origBtnText;
+        }
+      }
+    }
+
+    // Dynamic SOCKS5 Proxy handlers
+    function updateProxyUI(proxy, force = false) {
+      if (!proxy) return;
+      state.proxy = proxy;
+      if (force || (!state.proxyPoolDirty && !state.proxyPoolBusy)) {
+        document.getElementById('proxyEnabledCheckbox').checked = Boolean(proxy.enabled);
+        document.getElementById('proxyRawInput').value = (proxy.nodes || []).map(n => n.raw_input).join('\n');
+        document.querySelectorAll('input[name="proxyStrategy"]').forEach(input => {
+          input.checked = input.value === (proxy.strategy || 'round_robin');
+        });
+        state.proxyPoolDirty = false;
+        document.getElementById('saveProxyPageBtn').textContent = '保存代理池';
+      }
+      renderProxyPoolSummary();
+      syncPolicySummaryUI();
+      syncCompactStatusBar();
+    }
+
+    function renderProxyPoolSummary() {
+      const nodes = state.proxy?.nodes || [];
+      const summary = state.proxy?.summary || {
+        total: nodes.length, available: nodes.filter(n => n.status !== 'dead').length,
+        dead: nodes.filter(n => n.status === 'dead').length,
+        untested: nodes.filter(n => n.status === 'untested').length,
+      };
+      document.getElementById('proxyPoolTotal').textContent = summary.total;
+      document.getElementById('proxyPoolAvailable').textContent = summary.available;
+      document.getElementById('proxyPoolDead').textContent = summary.dead;
+      document.getElementById('proxyPageMode').textContent = !state.proxy?.enabled ? '本机直连'
+        : state.proxy.strategy === 'random' ? '代理池随机' : '代理池轮询';
+      document.getElementById('clearDeadProxiesBtn').hidden = summary.dead === 0;
+      if (!state.proxyPoolBusy && !state.proxyPoolDirty) {
+        document.getElementById('proxyStatusHint').textContent = `共 ${summary.total} 条，可用 ${summary.available} 条，失效 ${summary.dead} 条${summary.untested ? `；其中 ${summary.untested} 条待检测` : ''}。`;
+      }
+    }
+
+    function markProxyPoolDirty() {
+      state.proxyPoolDirty = true;
+      document.getElementById('saveProxyPageBtn').textContent = '保存代理池 · 未保存';
+    }
+
+    function setProxyPoolBusy(busy, message = '') {
+      state.proxyPoolBusy = busy;
+      document.querySelectorAll('#panel-proxy input, #panel-proxy textarea, #panel-proxy button').forEach(el => el.disabled = busy);
+      document.getElementById('proxyPoolForm').setAttribute('aria-busy', String(busy));
+      if (message) document.getElementById('proxyStatusHint').textContent = message;
+    }
+
+    async function saveProxyConfig(showMsg = true) {
+      if (state.proxyPoolBusy) return false;
+      const proxy_text = [...new Set(document.getElementById('proxyRawInput').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean))].join('\n');
+      const strategy = document.querySelector('input[name="proxyStrategy"]:checked')?.value || 'round_robin';
+      const enabled = document.getElementById('proxyEnabledCheckbox').checked;
+      setProxyPoolBusy(true, '正在保存代理池…');
+      let success = false;
+      try {
+        const response = await fetch('/api/proxy/pool/save', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({enabled, strategy, proxy_text}),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || '代理池保存失败');
+        updateProxyUI(data.proxy, true);
+        success = true;
+        if (showMsg) showToast('代理池已保存', 'success');
+        return true;
+      } catch (error) {
+        document.getElementById('proxyStatusHint').textContent = error.message;
+        if (showMsg) showToast(error.message, 'error');
+        return false;
+      } finally {
+        setProxyPoolBusy(false);
+        if (success) renderProxyPoolSummary();
+      }
+    }
+
+    async function runProxyPoolAction(action) {
+      if (state.proxyPoolBusy) return;
+      if (state.proxyPoolDirty) {
+        document.getElementById('proxyStatusHint').textContent = '请先保存当前修改，再批量测活或清除失效代理。';
+        return;
+      }
+      setProxyPoolBusy(true, action === 'test' ? '正在并发测活，最多同时检测 8 条…' : '正在清除失效代理…');
+      let success = false;
+      try {
+        const response = await fetch(`/api/proxy/pool/${action}`, {
+          method:'POST', headers:{'Content-Type':'application/json'}, body:'{}',
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || '代理池操作失败');
+        updateProxyUI(data.proxy, true);
+        success = true;
+        showToast(data.message || '操作完成', 'success');
+      } catch (error) {
+        document.getElementById('proxyStatusHint').textContent = error.message;
+        showToast(error.message, 'error');
+      } finally {
+        setProxyPoolBusy(false);
+        if (success) renderProxyPoolSummary();
+      }
+    }
+
+    function testProxyConnection() { return runProxyPoolAction('test'); }
+
+    async function prepareFromMailhub(mode, autoStartRegister) {
+      const count = parseInt(document.getElementById('mailhubCreateCount')?.value || '5', 10);
+      const replaceExisting = Boolean(document.getElementById('mailhubReplaceExisting')?.checked);
+      const autoReplenish = Boolean(document.getElementById('mailhubAutoReplenish')?.checked);
+      try {
+        showToast(mode === 'create_new' ? `正在连接 8010 后台新建 ${count} 个 @162i.com 邮箱并生成英文资料…` : '正在从汇聚台导入未入表邮箱并生成英文资料…', 'info');
+        const res = await fetch('/api/mailhub/prepare', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode,
+            count,
+            replace_existing: replaceExisting,
+            auto_start_register: autoStartRegister,
+            auto_replenish: autoReplenish,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || '操作失败', 'error');
+          if ((data.error || '').includes('8010') || (data.error || '').includes('登录')) {
+            openServiceSection('mail');
+            document.getElementById('mailhubLoginBox').style.display = 'block';
+            loadMailhubCaptcha();
+          }
+          return;
+        }
+        state.accounts = data.accounts || [];
+        markDirty(false);
+        updateMetricsUI(data.metrics);
+        updateMailhubUI(data.mailhub);
+        if (data.task) updateTaskUI(data.task);
+        renderAccountTable();
+        showToast(data.message, 'success');
+      } catch (err) {
+        showToast(`请求异常：${err.message}`, 'error');
+      }
+    }
+
+    // Task execution
+    async function startTask(taskKey) {
+      if (state.isStartingTask) return;
+
+      const heroBtn = document.getElementById('heroAutomationBtn');
+      const origText = heroBtn ? heroBtn.textContent : '开始执行';
+
+      // 立即给用户明确的点击与加载反馈，防止多次重复触发
+      if (heroBtn) {
+        heroBtn.disabled = true;
+        heroBtn.textContent = '正在检查资料与启动…';
+        heroBtn.style.cursor = 'wait';
+      }
+      state.isStartingTask = true;
+
+      try {
+        if (state.dirty) {
+          const saved = await saveAccountsToExcel();
+          if (!saved) return;
+        }
+        const autoReplenish = Boolean(document.getElementById('mailhubAutoReplenish')?.checked);
+        const replenishCount = parseInt(document.getElementById('mailhubCreateCount')?.value || '5', 10);
+
+        // 如果全部账号都已处理完且未开启自动新建，给用户清晰的提示，避免进程瞬间跑完退出产生“没反应”的错觉
+        if (taskKey === 'register' && !autoReplenish && state.metrics && state.metrics.unused === 0) {
+          showToast('当前队列已处理完毕，可新建一批并开始，或在邮箱配置中启用自动补充。', 'warn');
+          return;
+        }
+
+        const res = await fetch('/api/tasks/start', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            task_key: taskKey,
+            auto_replenish: autoReplenish,
+            replenish_count: replenishCount,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || '无法启动任务', 'error');
+          return;
+        }
+        updateTaskUI(data.task);
+        switchTab('console');
+        showToast(`已启动：${data.task.task_title}`, 'success');
+      } catch (err) {
+        showToast(`启动失败：${err.message}`, 'error');
+      } finally {
+        state.isStartingTask = false;
+        if (heroBtn) {
+          heroBtn.disabled = false;
+          heroBtn.style.cursor = '';
+          if (!state.taskRunning) {
+            heroBtn.className = 'btn btn-primary cta-hero-btn';
+            heroBtn.textContent = '开始执行';
+          }
+        }
+      }
+    }
+
+    async function stopTask() {
+      const heroBtn = document.getElementById('heroAutomationBtn');
+      if (heroBtn) {
+        heroBtn.disabled = true;
+        heroBtn.textContent = '⏳ 正在请求停止…';
+      }
+      try {
+        const res = await fetch('/api/tasks/stop', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({}),
+        });
+        const data = await res.json();
+        updateTaskUI(data.task);
+        showToast(data.message || '已发送停止指令', 'info');
+      } catch (err) {
+        showToast(`停止失败：${err.message}`, 'error');
+      } finally {
+        if (heroBtn) heroBtn.disabled = false;
+      }
+    }
+
+    function appendLogLine(entry) {
+      if (!entry || entry.seq <= state.lastLogSeq) return;
+      state.lastLogSeq = entry.seq;
+
+      const textStr = String(entry.text || '');
+      // 过滤任何底层网络诊断串
+      if (textStr.includes('[NET-DIAG]')) return;
+
+      const box = document.getElementById('terminalOutput');
+
+      // 任务分割线单独渲染
+      if (textStr.match(/^-{20,}$/) || entry.level === 'divider') {
+        const divLine = document.createElement('div');
+        divLine.className = 'log-divider';
+        box.appendChild(divLine);
+        if (document.getElementById('autoScrollToggle').checked) {
+          box.scrollTop = box.scrollHeight;
+        }
+        return;
+      }
+
+      const ipMatch = textStr.match(/出口\s*IP[：:]\s*([0-9a-fA-F.:]+)(?:.*?国家[：:]\s*([^\s·）)]+))?/);
+      if (ipMatch && ipMatch[1]) {
+        state.latestExitIp = ipMatch[1];
+        if (ipMatch[2]) state.latestCountry = ipMatch[2];
+        syncCompactStatusBar();
+      }
+
+      let timeVal = entry.time || '--:--:--';
+      let level = entry.level || 'info';
+      let tagLabel = 'INFO';
+      let contentStr = textStr;
+
+      // 智能解析子进程输出的标准格式：HH:MM:SS [TAG] 内容
+      const structuredMatch = textStr.match(/^(\d{2}:\d{2}:\d{2})\s+\[([A-Z]+)\]\s+(.*)$/);
+      if (structuredMatch) {
+        timeVal = structuredMatch[1];
+        const rawTag = structuredMatch[2];
+        contentStr = structuredMatch[3];
+        tagLabel = rawTag;
+        const tagToLevel = {
+          INIT: 'init',
+          STEP: 'step',
+          WARN: 'warn',
+          FAIL: 'fail',
+          ERR: 'error',
+          NET: 'net',
+          OK: 'ok',
+          SYS: 'system'
+        };
+        level = tagToLevel[rawTag] || level;
+      } else {
+        const tagMap = {
+          info: 'INFO',
+          init: 'INIT',
+          step: 'STEP',
+          net: 'NET',
+          system: 'SYS',
+          success: 'OK',
+          ok: 'OK',
+          warn: 'WARN',
+          error: 'ERR',
+          fail: 'FAIL',
+        };
+        tagLabel = tagMap[level] || 'INFO';
+      }
+
+      // 高亮行内状态 Badge（[OK], [WARN], [FAIL]）
+      let safeHtml = escapeHtml(contentStr);
+      safeHtml = safeHtml
+        .replace(/\[OK\]/g, '<span class="badge-ok">[OK]</span>')
+        .replace(/\[WARN\]/g, '<span class="badge-warn">[WARN]</span>')
+        .replace(/\[FAIL\]/g, '<span class="badge-fail">[FAIL]</span>');
+
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      line.innerHTML = `<span class="log-time">${escapeHtml(timeVal)}</span><span class="log-tag ${escapeHtml(level)}">${escapeHtml(tagLabel)}</span><span class="log-text ${escapeHtml(level)}">${safeHtml}</span>`;
+      box.appendChild(line);
+      while (box.children.length > 1200) {
+        box.removeChild(box.firstChild);
+      }
+      if (document.getElementById('autoScrollToggle').checked) {
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    async function clearLogs() {
+      await fetch('/api/logs/clear', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      state.lastLogSeq = 0;
+      document.getElementById('terminalOutput').innerHTML = '';
+    }
+
+    // Settings & TXT Import
+    async function saveAndImportTxt(runImport) {
+      try {
+        const payload = {
+          email_txt: document.getElementById('emailTxtArea').value,
+          people_txt: document.getElementById('peopleTxtArea').value,
+          unified_password: document.getElementById('unifiedPasswordInput').value,
+          run_import: runImport,
+          auto_generate_english: true,
+          auto_generate_password: true,
+        };
+        const res = await fetch('/api/txt-sources/import', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || '导入失败', 'error');
+          return;
+        }
+        state.accounts = data.accounts || [];
+        markDirty(false);
+        if (typeof data.people_txt === 'string' && data.people_txt.trim()) {
+          document.getElementById('peopleTxtArea').value = data.people_txt;
+        }
+        updateMetricsUI(data.metrics);
+        renderAccountTable();
+        showToast(data.message || '导入完成', 'success');
+      } catch (err) {
+        showToast(`导入异常：${err.message}`, 'error');
+      }
+    }
+
+    async function saveSettingsOnly() {
+      try {
+        const payload = {
+          pacing: {
+            '每字间隔毫秒': parseInt(document.getElementById('typingMsInput').value || '120', 10),
+            '字段停顿毫秒': parseInt(document.getElementById('pauseMsInput').value || '500', 10),
+          },
+          unified_password: document.getElementById('unifiedPasswordInput').value,
+        };
+        const res = await fetch('/api/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || '保存设置失败', 'error');
+          return;
+        }
+        showToast(data.message || '设置已保存', 'success');
+      } catch (err) {
+        showToast(`保存异常：${err.message}`, 'error');
+      }
+    }
+
+    // Results Tab helpers
+    async function loadResultsTab() {
+      try {
+        const res = await fetch('/api/results');
+        const data = await res.json();
+        if (!data.ok) return;
+        document.getElementById('successTxtArea').value = data.success_text || '';
+        document.getElementById('failureTxtArea').value = data.failure_text || '';
+
+        const statsBody = document.getElementById('statsBatchesBody');
+        statsBody.innerHTML = '';
+        (data.stats_batches || []).forEach(b => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td style="font-family:var(--font-mono); font-weight:600;">${escapeHtml(b.batch_id)}</td>
+            <td>${b.total}</td>
+            <td>${b.used}</td>
+            <td>${b.submitted}</td>
+            <td style="color:var(--success); font-weight:700;">${b.success}</td>
+            <td style="color:var(--danger);">${b.failed}</td>
+            <td>${b.unused}</td>
+            <td><span class="badge ${b.rate >= 50 ? 'success' : 'neutral'}">${b.rate}%</span></td>
+            <td style="color:var(--text-secondary); font-size:0.75rem;">${escapeHtml(b.updated_at)}</td>
+          `;
+          statsBody.appendChild(tr);
+        });
+        if ((data.stats_batches || []).length === 0) {
+          statsBody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:1.5rem; color:var(--text-muted);">暂无批次统计记录</td></tr>`;
+        }
+      } catch (_) {}
+    }
+
+    function copyTextById(id) {
+      const el = document.getElementById(id);
+      navigator.clipboard.writeText(el.value || '').then(() => {
+        showToast('已复制到剪贴板', 'success');
+      });
+    }
+
+    function copyEmailPasswordPairs() {
+      const raw = document.getElementById('successTxtArea').value || '';
+      const blocks = raw.split(/----------------------------------------+/);
+      const pairs = [];
+      blocks.forEach(block => {
+        const emMatch = block.match(/邮箱[：:]\s*([^\s\r\n]+)/);
+        const pwMatch = block.match(/(?:注册)?密码[：:]\s*([^\s\r\n]+)/);
+        if (emMatch && pwMatch) {
+          pairs.push(`${emMatch[1]}----${pwMatch[1]}`);
+        }
+      });
+      if (pairs.length === 0) {
+        showToast('暂无可提取的成功账号', 'info');
+        return;
+      }
+      navigator.clipboard.writeText(pairs.join('\n')).then(() => {
+        showToast(`已复制 ${pairs.length} 组“邮箱----密码”到剪贴板`, 'success');
+      });
+    }
+
+    async function clearFailureRecordsFile() {
+      if (!confirm('确定要清空 失败账号.txt 中的历史记录吗？')) return;
+      try {
+        const res = await fetch('/api/results/clear-failures', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: '{}',
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById('failureTxtArea').value = data.failure_text || '';
+          showToast(data.message || '已清空失败账号记录', 'success');
+        }
+      } catch (err) {
+        showToast(`清空失败：${err.message}`, 'error');
+      }
+    }
+
+    async function refreshAll(populateTxt = false) {
+      try {
+        const res = await fetch('/api/overview');
+        const data = await res.json();
+        if (!data.ok) return;
+
+        document.getElementById('versionLabel').textContent = `v${data.version || '1.4.0'}`;
+        const wsPath = data.workspace || '';
+        const wsEl = document.getElementById('workspacePathLabel');
+        if (wsEl) {
+          wsEl.title = `工作目录：${wsPath}`;
+          const parts = wsPath.split(/[\\/]/).filter(Boolean);
+          wsEl.textContent = parts.length > 2 ? `…/${parts.slice(-2).join('/')}` : wsPath;
+        }
+        updateTaskUI(data.task);
+        updateMetricsUI(data.metrics);
+        if (data.mailhub) {
+          updateMailhubUI(data.mailhub);
+        }
+        if (data.proxy) {
+          state.proxy = data.proxy;
+          document.getElementById('dashboardProxy').textContent = data.proxy.enabled ? (data.proxy.strategy === 'random' ? '代理池随机' : '代理池轮询') : '本机直连';
+          updateProxyUI(data.proxy);
+        }
+
+        if (!state.dirty) {
+          state.accounts = data.accounts || [];
+          // Extract latest recorded IP/Country from account ledger if not yet set in live session
+          if (!state.latestExitIp) {
+            for (let i = state.accounts.length - 1; i >= 0; i--) {
+              const st = state.accounts[i]?.status;
+              if (st && st.ip) {
+                state.latestExitIp = st.ip;
+                state.latestCountry = st.country || '';
+                break;
+              }
+            }
+          }
+          renderAccountTable();
+        }
+
+        syncPolicySummaryUI();
+        syncCompactStatusBar();
+
+        if (populateTxt && data.config) {
+          document.getElementById('typingMsInput').value = data.config.pacing?.['每字间隔毫秒'] ?? 120;
+          document.getElementById('pauseMsInput').value = data.config.pacing?.['字段停顿毫秒'] ?? 500;
+          document.getElementById('unifiedPasswordInput').value = data.config.unified_password ?? '';
+          document.getElementById('emailTxtArea').value = data.config.email_txt ?? '';
+          document.getElementById('peopleTxtArea').value = data.config.people_txt ?? '';
+        }
+      } catch (_) {}
+    }
+
+    // Keep the primary action responsive while the full overview (accounts,
+    // settings and inventory) or historical log backlog is still loading.
+    async function refreshTaskStatus() {
+      try {
+        const res = await fetch('/api/tasks/status');
+        const data = await res.json();
+        if (data.ok) updateTaskUI(data.task);
+      } catch (_) {}
+    }
+
+    async function fetchInitialLogs() {
+      try {
+        const res = await fetch(`/api/logs?since=${state.lastLogSeq}`);
+        const data = await res.json();
+        if (data.ok) {
+          (data.logs || []).forEach(appendLogLine);
+          updateTaskUI(data.task);
+        }
+      } catch (_) {}
+    }
+
+    function connectLogStream() {
+      if (state.eventSource) {
+        state.eventSource.close();
+      }
+      const es = new EventSource('/api/logs/stream');
+      state.eventSource = es;
+      es.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === 'log' && msg.entry) {
+            appendLogLine(msg.entry);
+          }
+          if (msg.task) {
+            const wasRunning = state.taskRunning;
+            updateTaskUI(msg.task);
+            if (wasRunning && !msg.task.running) {
+              refreshAll(false);
+            }
+          }
+        } catch (_) {}
+      };
+    }
+
+    function setupDialogBehaviors() {
+      const dialogs = document.querySelectorAll('dialog[closedby="any"]');
+      for (const dialog of dialogs) {
+        dialog.addEventListener('cancel', (event) => {
+          event.preventDefault();
+          closeTopLayer(dialog);
+        });
+      }
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dialog of dialogs) {
+          let pressedOutside = false;
+          dialog.addEventListener('pointerdown', (e) => {
+            if (!dialog.open) return;
+            pressedOutside = outside(e, dialog);
+          });
+          dialog.addEventListener('pointerup', (e) => {
+            if (!dialog.open) return;
+            if (pressedOutside && outside(e, dialog)) closeTopLayer(dialog);
+          });
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setupDialogBehaviors();
+      document.addEventListener('click', event => {
+        const target = event.target instanceof Element ? event.target : null;
+        for (const details of document.querySelectorAll('.action-menu[open]')) {
+          if (!details.contains(target) || target?.closest('button,a')) details.open = false;
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        if (document.body.classList.contains('mobile-nav-open')) {
+          document.body.classList.remove('mobile-nav-open');
+          document.getElementById('sidebarToggle').setAttribute('aria-expanded', 'false');
+          document.getElementById('sidebarToggle').focus();
+        }
+        for (const details of document.querySelectorAll('.action-menu[open]')) {
+          details.open = false; details.querySelector('summary').focus();
+        }
+      });
+
+      try {
+        const saved = localStorage.getItem('fb-workspace-theme');
+        document.body.classList.toggle('dark-theme', saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+      } catch (_) {}
+      switchTab('dashboard');
+      // Start status polling immediately. Do not wait for the full page data
+      // or log history before restoring the start/stop button.
+      refreshTaskStatus();
+      refreshAll(true);
+      // Restore the history in the background, then attach the live stream so
+      // older backlog entries cannot be skipped by newer event sequence IDs.
+      fetchInitialLogs().finally(connectLogStream);
+      setInterval(() => {
+        refreshTaskStatus();
+        refreshAll(false);
+        fetchInitialLogs();
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
