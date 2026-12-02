@@ -199,7 +199,7 @@ GitHub: https://github.com/Bow9Chaoqun/facebook-workbench
         (output / config['checksums_asset']).write_text(digest(archive) + '  ' + archive.name + '\n', encoding='ascii')
         if os.name == 'nt':
             (output / 'WINDOWS_SELF_TEST_OK.txt').write_text('Native Windows launcher/runtime/browser smoke test passed. No registration submitted.\n', encoding='utf-8')
-        print('BUILT', archive, archive.stat().st_size, flush=True)
+        print('BUILT', archive.name, archive.stat().st_size, flush=True)
         return archive
 
 
