@@ -41,7 +41,7 @@ func main() {
         os.Setenv("DEBUG", "pw:browser")
         arguments = []string{"-c", `
 from pathlib import Path
-import sys, tempfile, traceback
+import sys, tempfile, traceback, subprocess, os
 root = Path(sys.executable).resolve().parents[2]
 sys.path.insert(0, str(root / '程序'))
 import openpyxl, 网页控制台, 便携运行, 表单填写, 版本更新
@@ -56,6 +56,10 @@ with tempfile.TemporaryDirectory() as directory:
                 return launch(*args, **kwargs)
             except Exception:
                 traceback.print_exc()
+                try:
+                    subprocess.run([os.environ['POSTER_APOSTATE_PATH'], '--version'], timeout=10, check=True)
+                except Exception as error:
+                    print('DIRECT_BROWSER_START:', repr(error), flush=True)
                 raise
         playwright.chromium.launch_persistent_context = diagnose_launch
         browser = 便携运行.launch_fingerprint_browser(playwright, headless=True)
