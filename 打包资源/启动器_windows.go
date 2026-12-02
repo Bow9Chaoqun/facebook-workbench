@@ -41,7 +41,7 @@ func main() {
         os.Setenv("DEBUG", "pw:browser")
         arguments = []string{"-c", `
 from pathlib import Path
-import sys, tempfile
+import sys, tempfile, traceback
 root = Path(sys.executable).resolve().parents[2]
 sys.path.insert(0, str(root / '程序'))
 import openpyxl, 网页控制台, 便携运行, 表单填写, 版本更新
@@ -50,6 +50,14 @@ assert 版本更新.settings()['repository'] == 'Bow9Chaoqun/facebook-workbench'
 with tempfile.TemporaryDirectory() as directory:
     便携运行.app_root = lambda: Path(directory)
     with sync_playwright() as playwright:
+        launch = playwright.chromium.launch_persistent_context
+        def diagnose_launch(*args, **kwargs):
+            try:
+                return launch(*args, **kwargs)
+            except Exception:
+                traceback.print_exc()
+                raise
+        playwright.chromium.launch_persistent_context = diagnose_launch
         browser = 便携运行.launch_fingerprint_browser(playwright, headless=True)
         try:
             context = browser.new_context(account_key='windows-release-self-test')
